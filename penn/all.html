@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="icon" href="../mark.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>NeuroRad · 颅内脑电与 MRI 联合复阅</title>
+<link rel="stylesheet" href="all.css">
+
+<script defer src="all.js"></script>
+<style>#nrback{position:fixed!important;bottom:10px!important;right:11px!important;z-index:3450!important;height:29px!important;display:flex!important;align-items:center;gap:11px;background:#182345f0!important;padding:0 10px!important;border:1px solid #65759a!important;border-radius:6px!important;box-shadow:0 2px 8px #0e143333!important;transform:none!important}#nrback a{font:12px/1.2 "Segoe UI","Microsoft YaHei",sans-serif!important;text-decoration:none!important;color:white!important}#nrback a:hover{text-decoration:underline!important}#nrload{z-index:5000;position:fixed;inset:0;background:#101833;display:grid;place-content:center;color:#f3f5ff;font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;text-align:center;padding:20px}#nrload b{font-size:20px;letter-spacing:-.5px}#nrload a{color:#c7d3ff;font-size:14px}#nrload span{font-size:13px;color:#b0c0ef} @media print{#nrback{display:none!important}}</style></head>
+<body>
+<header>
+ <div class="brand"><svg class="nrmark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#4657E8"/><path d="M8 14V9h6m12 0h6v5M8 26v5h6m12 0h6v-5" stroke="#b9cdff" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 20h6.6l2.8-6.2 4.4 13.5 4-16.7 3.4 12.5 2-3.1h5.8" stroke="white" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>NeuroRad</div>
+ <div class="subtitle">MRI 与颅内脑电联合复阅</div>
+ <div class="topright"><span class="status"><i></i> 公开研究模式</span><button id="about">研究说明</button><button id="save" class="solid">导出本次复阅</button></div>
+</header>
+<nav aria-label="病例与对照">
+ <label>病例 <select id="patient" aria-label="病例"></select></label>
+ <label>留出记录 <select id="event" aria-label="留出发作记录"></select></label>
+ <div class="arrows"><button id="prev" aria-label="上一段">‹</button><button id="next" aria-label="下一段">›</button></div>
+ <span class="vline"></span>
+ <label>选点策略 <select id="strategy"><option value="fusion">3T 灰质约束 + 脑电</option><option value="eeg">仅脑电排序</option><option value="ungated">去除灰质约束</option><option value="spacing">脑电排序 + 间距</option><option value="uniform">仅空间分布</option></select></label>
+ <div class="spacer"></div><label><input type="checkbox" id="reveal" checked><span>显示留出结果</span></label>
+</nav>
+<div id="message" role="status">正在载入本地影像与波形…</div>
+<main id="desk" hidden>
+ <section class="imaging pane">
+  <div class="panehead">
+   <h1>三平面联动</h1><span class="tag">3T T1w</span>
+   <div class="spacer"></div>
+   <label>叠加 <select id="overlay"><option value="none">不叠加</option><option value="gm3">3T 灰质</option><option value="gm7">配准 7T 灰质</option></select></label>
+   <label><input type="checkbox" id="showContacts" checked>电极</label>
+   <label><input type="checkbox" id="balls" checked>复阅区</label>
+   <button id="reset" title="定位到当前选中电极，恢复亮度和缩放">复位</button>
+  </div>
+  <div id="slices">
+   <div class="mri"><canvas id="ax" aria-label="轴位切面"></canvas><div class="viewname">轴位 <span>AX</span></div><div class="sliceinfo"></div></div>
+   <div class="mri"><canvas id="co" aria-label="冠状位切面"></canvas><div class="viewname">冠状位 <span>COR</span></div><div class="sliceinfo"></div></div>
+   <div class="mri"><canvas id="sa" aria-label="矢状位切面"></canvas><div class="viewname">矢状位 <span>SAG</span></div><div class="sliceinfo"></div></div>
+  </div>
+  <div class="imgfoot">
+    <div class="leg"><i class="sample"></i>电极<i class="review"></i>复阅中心<i class="active"></i><span id="targetText">早期活跃</span></div>
+    <div class="spacer"></div>
+    <label>亮度<input id="brightness" type="range" min="55" max="170" value="100"></label>
+    <label>放大<input id="zoom" type="range" min="95" max="270" value="100"></label>
+  </div>
+ </section>
+ <aside class="pane">
+  <div class="panehead"><h2>复阅中心</h2><div class="spacer"></div><span id="reviewMeta">3 × 10 mm</span></div>
+  <div class="asidebody">
+   <div id="locations"></div>
+   <div class="meterbox" id="meter"></div>
+   <div class="sectitle">当前电极 <select id="contact" aria-label="选择电极"></select></div>
+   <dl id="detail"></dl>
+   <div class="sectitle">数据质控</div><div id="quality"></div>
+   <label class="notelabel" for="memo">复阅备注</label><textarea id="memo" rows="2" placeholder="仅记录研究观察，请勿输入身份信息"></textarea>
+   <div id="exportStatus" aria-live="polite"></div>
+  </div>
+ </aside>
+ <section class="traces pane">
+  <div class="panehead">
+   <h2>留出发作 · iEEG</h2><span id="rate" class="tag"></span>
+   <div class="spacer"></div>
+   <label>通道 <select id="channelOrder"><option value="near">距当前电极最近</option><option value="votes">训练记录中活跃频次</option><option value="rank">留出记录中活跃度</option></select></label>
+   <label>增益 <select id="gain"><option value="auto">统一自动</option><option value="50">±50 μV</option><option value="100">±100 μV</option><option value="250">±250 μV</option><option value="500">±500 μV</option><option value="1000">±1 mV</option></select></label>
+  </div>
+  <div id="wavewrap"><canvas id="wave" aria-label="颅内脑电波形，点击一行定位其对应电极"></canvas><div id="conceal" hidden>留出结果已隐藏。开启“显示留出结果”后可查看这一段的波形。</div></div>
+  <div class="tracefoot"><span id="cursorInfo">点击波形定位电极</span><div class="spacer"></div><span id="plotInfo">0 s 为原始发作标记</span></div>
+ </section>
+</main>
+<footer><span>仅供科研 · 不用于诊断或干预决策</span><span>Pennsieve 662 v1 · NEMAR nm000454 · CC BY 4.0</span></footer>
+<dialog id="help"><form method="dialog"><button class="close" aria-label="关闭">×</button></form>
+ <h2>如何复阅一段记录</h2>
+ <ol><li>选患者和一段留出发作。三个候选中心由同一患者的其他记录确定，选择“仅脑电排序”可比较差别。</li><li>点击候选、电极或波形即可定位。滚轮切层，点击切面移动十字线，调节放大和亮度观察局部。屏幕左侧的 R 表示患者右侧，A 表示前方。</li><li>青圈为 10 毫米球形复阅区与当前切面的交线。白点和橙点仅显示距切面 2 毫米以内的电极。候选中心可在当前切面之外。</li><li>隐藏留出结果可先查看已有记录推荐的位置。此页面含完整研究结果，不能用作正式盲法读片。导出文件仅含本次选择和备注，刷新后内存中的备注丢失。</li></ol>
+ <h3>测量定义</h3>
+ <p>早期活跃电极为发作后 0 至 5 秒相对发作前 25 至 5 秒，单秒线长中位数对数比排名前 10% 的电极，数量向上取整。覆盖率是被三个复阅球体覆盖的活跃电极比例。它不代表癫痫发作起始区、病灶诊断或治疗靶点。</p>
+ <p>原始采样率用于分析。波形经中位数重参考、60 Hz 陷波和 1 至 100 Hz 双向带通后，显示时统一重采样至 256 Hz。截取发作前 4 秒到发作后 8 秒。波形按行裁切，识别振幅请查看光标数值。</p>
+ <p>切面为去面部的 3T T1 加权 MRI，重采样到 1 mm 显示网格。灰质叠加为数据集分割衍生图。7T 仅显示通过配准检查的灰质标签。电极坐标以原始 MRI 的 RAS 毫米表示。导出只用于复核本研究结果。</p>
+ <h3>数据来源与许可</h3>
+ <p>Lucas 等发布的 <a href="https://doi.org/10.26275/aosz-hj9u" target="_blank" rel="noopener">Penn 3T-7T Paired Epilepsy Imaging</a>，<a href="https://doi.org/10.82901/nemar.nm000454" target="_blank" rel="noopener">NEMAR 配套元数据</a>，<a href="https://doi.org/10.1038/s41597-026-07540-5" target="_blank" rel="noopener">Imtiaz 等的原始数据论文</a>。示教材料经裁剪、去标识、滤波、配准与重采样处理，遵循 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>。使用者应尊重参与者隐私。</p>
+</dialog>
+<div id="nrback"><a href="../#tools">返回平台</a><a href="../sources/#penn">数据许可</a></div></body>
+</html>

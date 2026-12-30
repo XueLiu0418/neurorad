@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#101833"><title>结果与方法 · NeuroRad</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="study.css"><script defer src="../core.js"></script><script defer src="aggregate.js"></script><script defer src="study.js"></script></head><body><header class="bar"><div class="in"><a href="../" class="logo"><img src="../mark.svg" width="30" alt="">NeuroRad</a><h1>结果与方法</h1><nav class="right"><a href="../#tools">全部工具</a><a href="../evidence/">结果与方法</a><a href="../atlas/">研究图谱</a><a href="../sources/">数据来源</a></nav></div></header><main id="top">
+<header class="lead"><span>颅内脑电复阅　/　多中心回顾性研究</span>
+<h2>只看九道，能看到多少起始触点？</h2>
+<p>把同一段发作交给不同方法排序，用相同数量的波形对照专家标注。改变复阅道数或切换参照，查看结果何时改变。</p>
+<nav><a href="#compare">比较排序</a><a href="#design">跨院验证</a><a href="#moe">混合专家</a><a href="#other">影像研究</a><a href="#downloads">汇总数据</a></nav></header>
+<section id="compare"><div class="row"><h3>配对比较</h3><button id="reset" class="right">恢复主分析</button><button id="export">导出当前结果</button></div>
+<div class="tabs" role="group" aria-label="选择队列"><button data-d="S" aria-pressed="true">美国 · 自发发作<small>22 人 / 43 次</small></button><button data-d="I" aria-pressed="false">美国 · 诱发发作<small>28 人 / 33 次</small></button><button data-d="U" aria-pressed="false">乌得勒支 · 跨队列<small>5 人 / 7 次</small></button></div>
+<div class="controls">
+<label>测试医院<select id="hospital"></select></label><label>参照与纳入条件<select id="target"></select></label>
+<label>复阅容量<select id="budget"></select></label><label>评价指标<select id="metric"></select></label></div>
+<p id="cohort" class="small"></p><div class="views"><div class="ranking">
+<div class="row"><strong id="graphTitle"></strong><small class="right" id="direction"></small></div>
+<div id="ranks" role="list" aria-live="polite"></div><p class="hint" id="ranknote"></p></div>
+<aside><h4>同一患者内的平均变化</h4><div class="pair"><label>比较方法<select id="m1"></select></label><span>−</span><label>对照方法<select id="m0"></select></label></div>
+<div id="diff" aria-live="polite"></div><div id="interval"></div>
+<p id="explanation"></p><a id="pfigure" href="../atlas/?fig=M2">查看逐人分布 ↗</a></aside></div>
+<details><summary>各个指标怎么算？</summary><p>每次发作先按得分排序，取指定道数。百分比清单向上取整。覆盖率是命中数除以参照触点数，清单命中比例是命中数除以打开道数，完全遗漏是清单中没有任何参照触点。首次命中位置从 1 开始，平均精确率对每个参照触点所在位置的累计命中比例取均值。这两项在完整排序上计算，与清单长度无关。先平均同一患者的发作，再平均患者。均匀随机排序使用解析期望。</p></details>
+<details><summary>如何理解这些方法和区间？</summary><p>线长 LL 和高频 HF 各用一个电信号特征。E 使用七个脑电秩特征，EA 再加入四项解剖标记，A 仅用解剖。树模型为极端随机树，三个数字分别代表预设的三个随机种子，所有结果均保留。混合专家为看到基础分析后的探索，见下文。</p><p>重抽样区间仅显示已做患者级配对重拟合的比较。未计算的组合只给出描述差值。两家医院无法代表全部中心。对多个指标或方案反复比较会增加偶然发现的机会，不据此选择获胜模型。</p></details>
+</section>
+<section id="design"><h3>跨院验证如何做</h3>
+<div class="twocol"><div><h4>先分人，再训练</h4><p>美国两院各留出一次。仅用另一家医院的自发发作拟合，测试医院的患者不进入训练。两院自发组人数为 19 和 3。诱发组与自发组重叠 21 人，两类合计 29 人。乌得勒支由两院合并训练后一次应用，既往已见过这组数据。</p><p>美国自发组 44 段中 43 段进入分析，诱发组 34 段中 33 段进入分析。分别保留 212/212、229/255 个原始参照触点。乌得勒支保留 83/84 个。患者、事件、触点是三种不同单位。</p></div>
+<div><h4>排序依赖已知起始时刻</h4><p>对存档信号做中位数重参考、工频陷波和 1–100 Hz 零相位滤波。比较起始后 0–5 秒与起始前 25 至 5 秒的线长、均方根和频带变化。时间零点来自原始存档。该任务帮助复核已记录事件，不能实时检测发作。</p><p>美国两院使用数据集提供的解剖分区标签，乌得勒支使用个人 MRI 分割采样。两者都转成灰质、白质、杏仁核或海马、颞叶皮层四个指标。未知触点保留，四项均置零。</p></div></div>
+<figure class="inset"><a href="../atlas/?fig=M4"><img loading="lazy" src="../atlas/zh/M4.png" alt="HUP 的 19 人逐人对照，三种训练来源下的覆盖率"></a>
+<figcaption><strong>训练来源改变了估计</strong><p>同样在 HUP 的 19 人测试，联合模型用 CHOP 三人训练时覆盖 15.87%。用其余 HUP 患者中任意三人训练，平均为 53.75%。扩大到其余 18 人后为 62.98%。前两项都只有三名训练患者。医院、植入设计和病例构成仍相互混杂。</p><a href="../atlas/?fig=M4">M4　逐人交叉核对 ↗</a></figcaption></figure>
+<details><summary>训练、标注与不确定性</summary><p>美国的主参照要求超过半数专家选中同一明确电起始触点。乌得勒支的主参照按每次发作取标注。岭回归以患者、患者内各次发作和发作内正负触点两类分别等权，惩罚系数 0.1，不惩罚截距。按中心分层重抽患者 5,000 次，每次同步重训和测试。诱发组保留患者跨发作类型的关联，160 次缺少可用训练来源，保留 4,840 次。用第 2.5 与 97.5 百分位描述范围。</p><p>专家一致性分析每次留出一份现有标注，用其余专家的严格多数作参照，并配平清单长度。这项比较没有招募读者，也没有测量实际阅片时间。<a href="../atlas/?fig=M6">查看专家一致性图</a></p></details></section>
+<section id="moe"><h3>混合专家能否改善结果？</h3>
+<div class="twocol"><div><h4>两条电信号分支，再加入解剖</h4><p>线长和高频分支先各自排序。三专家方案额外使用仅按解剖信息拟合的分支。门控根据电信号排名的一致程度、线长上升的触点占比和解剖信息的可用性分配权重。权重表示算法的分配方式，不能用来判断某个触点是否致病。</p><div class="row"><a href="../atlas/?fig=Route2">单例技术路线 ↗</a><a href="../lab/">在实验室调整权重 ↗</a></div></div>
+<div><h4>保留为探索性对照</h4><p>美国自发组固定九道，双专家为 53.42%，三专家为 16.93%，差值为 −36.49 个百分点，重拟合区间为 −49.87 至 +1.84。22 人中 2 人升高、3 人持平、17 人下降。屏蔽解剖分支后为 52.86%。线长单项为 57.00%。</p><p>这套门控没有显示稳定增益。三专家与双专家的差异受训练来源、缺失和权重分配影响，不能推及所有融合模型。</p></div></div>
+<figure class="wide"><a href="../atlas/?fig=M7"><img loading="lazy" src="../atlas/zh/M7.png" alt="不同门控方案的患者配对变化、重拟合分布、解剖信息权重与可用性"></a><figcaption>逐人连线、重拟合分布与变化方向　<a href="../atlas/?fig=M7">放大及英文版 ↗</a></figcaption></figure>
+<details><summary>解剖分支在重拟合中何时停用？</summary><p>训练门控所需的解剖分数来自训练集内部逐人留出。当重抽样后某个训练来源仅剩一个不同身份，无法生成独立分数时，按预设回退规则关闭解剖分支。自发发作的 5,000 次重抽样中有 575 次发生回退。完整分布包含这些样本，汇总文件也给出限定至少两名不同训练患者的结果。</p></details>
+</section>
+<section id="other"><h3>其他影像问题</h3><div class="twocol"><div><h4>结构 MRI 能否提前选出要看的波形？</h4><p>宾大 15 人、138 次发作，四序列齐全者 7 人、41 次发作。几何、组织与 T1 特征用于预测留出发作中哪些触点的线长变化较大。该任务不查看被留出的波形，和上方利用当前发作重新排序的问题不同。</p><a href="../atlas/?fig=Fig5">查看等道数比较 ↗</a></div>
+<div><h4>静息态功能 MRI 与治疗区重合吗？</h4><p>35 人有配对分数，只有 12 人有治疗区标注。使用可评分触点时，融合相对脑电平均增加 7.92 个百分点，去除一名患者后为 −0.45 个百分点。该终点反映既往治疗选择，不能代替发作起始或术后疗效。</p><a href="../atlas/?fig=H2">查看逐人剔除 ↗</a></div></div></section>
+<section id="downloads"><h3>匿名汇总数据</h3><p>下载的 CSV 仅包含汇总数。比例均以 0–1 记录，差值乘 100 后为百分点。重抽样条件、中心与标注定义随文件列出。原始数据请按各项目许可向源站取得。</p>
+<div class="links"><a href="summary.csv" download>全部排序结果</a><a href="refit.csv" download>主模型重拟合</a><a href="signal_contrasts.csv" download>信号基准差值</a><a href="source_summary.csv" download>训练来源与人数</a><a href="component_order.csv" download>分量替换顺序</a><a href="vote_summary.csv" download>存档专家对照</a><a href="moe_differences.csv" download>混合专家差异</a><a href="moe_summary.csv" download>混合专家分组</a><a href="moe_budgets.csv" download>混合专家清单长度</a></div>
+<div class="row"><a href="../sources/">数据出处与许可</a><a href="../atlas/?fig=Route1">研究路线图</a><a href="#top" class="right">返回顶部 ↑</a></div></section></main>
+<footer class="foot"><span>NeuroRad　仅供科研与教学，请勿用于个体诊疗。</span><a href="../#tools">返回工作台</a></footer></body></html>

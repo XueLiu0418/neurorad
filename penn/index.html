@@ -1,0 +1,707 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="icon" href="../mark.svg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+
+<title>局灶性癫痫 · MRI 与颅内脑电联合复阅</title>
+<style>:root{color-scheme:dark;--back:#090d1c;--plate:#111a31;--rule:#283558;--strong:#f0f4ff;--muted:#aab6d4;--iris:#a4b2ff;--warm:#ffc17f;--lav:#d4bcff;--wave:#d4dffb;--pink:#ff96ad}
+*{box-sizing:border-box}
+body{margin:0;background:var(--back);color:var(--strong);font:14px/1.5 "Microsoft YaHei UI","PingFang SC","Noto Sans CJK SC",sans-serif;-webkit-font-smoothing:antialiased}
+[hidden]{display:none!important}
+.mast,.bar,footer,.title,.note,.summary,.mark,.inline,.compact,label,.key{display:flex;align-items:center}
+.mast,.title,.note,.summary,footer{justify-content:space-between}
+.mast,.bar,footer,main{max-width:2048px;margin:0 auto}
+.mast{padding:10px 22px;border-bottom:1px solid var(--rule);gap:16px;background:#101830}
+.mark{gap:12px}.mark svg{color:var(--iris)}h1{font-size:19px;letter-spacing:.02em;font-weight:600;margin:0}
+.quiet,.note,footer,.bar label,.headerow,.compact label{color:var(--muted);font-size:12px}
+.mark .quiet{padding:0 0 0 12px;border-left:1px solid #39486e;font-size:13px}
+.inline{gap:10px}.research{margin-right:12px}
+.bar{gap:clamp(8px,1.1vw,20px);padding:11px 22px;flex-wrap:wrap;background:#101830;border-bottom:1px solid var(--rule)}
+label{gap:6px;white-space:nowrap}
+.bar i{height:26px;width:1px;background:var(--rule);margin:0 2px}
+button,select,input{font:inherit;cursor:pointer;accent-color:var(--iris)}
+button,select{background:#1c2746;color:#f0f4ff;border:1px solid #3b4a72;border-radius:5px;min-height:32px;padding:5px 11px;font-size:13px;line-height:1.4}
+select{padding:5px 7px;font-variant-numeric:tabular-nums}
+button:hover,select:hover{background-color:#26345d;border-color:#697294}
+button:focus-visible,select:focus-visible,canvas:focus-visible,input:focus-visible{outline:2px solid var(--iris);outline-offset:1px}
+button:disabled,select:disabled{opacity:.46;cursor:default}
+#reset{background:none;border-color:transparent;color:#b7bfdc;padding:5px}
+#reveal{margin-left:auto;font-weight:600;color:#111839;background:var(--iris);border-color:var(--iris);padding:6px 14px}
+#reveal:hover{background:#c2caff}
+#reveal[aria-pressed=true]{background:transparent;color:var(--iris)}
+main{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,1fr);gap:12px;padding:12px 18px 6px}
+section{background:var(--plate);border:1px solid var(--rule);min-width:0;border-radius:6px;overflow:hidden;display:flex;flex-direction:column}
+.title{height:45px;padding:6px 14px;flex-shrink:0;gap:12px;border-bottom:1px solid var(--rule);font-size:12px;color:var(--muted)}
+h2{font-size:15px;font-weight:600;margin:0;color:var(--strong)}
+.token{font:600 13px/1.4 Consolas,"Microsoft YaHei UI",monospace;color:var(--iris);padding-left:12px}
+.images{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:#273353}
+.images button{min-width:0;border:0;border-radius:0;padding:0;background:#03040b}
+.images button:focus-visible{outline-offset:-2px}
+canvas{display:block;width:100%}
+.images canvas{height:clamp(145px,calc((100dvh - 422px)/2),min(16vw,365px));background:#03040b}
+#mpr canvas{cursor:crosshair;touch-action:manipulation}
+.note{min-height:33px;padding:6px 14px;font-size:12px;gap:10px;flex-wrap:wrap;line-height:1.45;border-bottom:1px solid var(--rule)}
+.mono,.headerow,.num,.vote{font-variant-numeric:tabular-nums}
+.compact .mono,.num,.vote{font-family:Consolas,monospace}
+.compact button,.compact select{padding:3px 7px;min-height:26px;font-size:12px}
+input[type=checkbox]{margin:0;width:14px;height:14px}
+.compact{gap:14px}
+.inspector,.audit{padding:13px 15px;background:#19233f;flex:1}
+.inspector b,.audit b{font-weight:600;font-size:16px;line-height:1.5}
+.summary{gap:6px 14px;flex-wrap:wrap}
+.summary span{color:var(--muted);font-size:12px}
+.inspector p,.audit p{margin:7px 0;line-height:1.7;font-size:13px;color:#c6cbdc}
+#detail,.key{color:var(--muted);font-size:12px}
+#detail strong{color:#fff;font-weight:500}
+b.warm,.warm,.swap .where{color:var(--warm)}.blocked .where,.violet{color:var(--lav)}
+.key{gap:6px 15px;flex-wrap:wrap}.key span:before{content:"";display:inline-block;width:7px;height:7px;background:currentColor;border-radius:50%;margin-right:6px;vertical-align:1px}
+.iris,.where{color:var(--iris)}
+.tracegrid{display:grid;width:100%;grid-template-columns:64px minmax(0,1fr) 49px 65px;align-items:center;gap:2px}
+.headerow{height:30px;flex:none;text-align:center}
+#axis{position:relative;height:22px;font:11px/22px Consolas,monospace}
+#axis span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+#axis span:first-child{transform:translateX(0)}
+#axis span:last-child{transform:translateX(-100%)}
+#traces{height:clamp(382px,calc(100dvh - 352px),min(32vw + 126px,856px));overflow-y:auto;overscroll-behavior:contain;scrollbar-color:#404864 #0b1123;scrollbar-width:thin;display:flex;flex-direction:column;background:#0b1226}
+#traces .row{padding:0;border:0;border-left:3px solid transparent;border-radius:0;border-top:1px solid #232f50;background:transparent;min-height:42px;flex:1 0 0;position:relative}
+#traces .row:hover{background:#161c31}
+#traces .row:focus-visible{outline-offset:-2px}
+#traces .row.current{border-left-color:var(--iris);background:#222e57}
+#traces canvas{height:var(--waveh,41px);min-width:0}
+.num,.vote{font-size:13px}
+.vote{color:var(--muted)}.where{font-size:12px;font-weight:600;white-space:nowrap}
+.num{position:relative;color:var(--strong);font-weight:600}
+.num.hit:before{content:"";position:absolute;left:3px;top:calc(50% - 4px);width:7px;height:7px;border-radius:50%;background:var(--pink)}
+.hit,.pink{color:var(--pink)}
+.traceNote em{font-style:normal;color:var(--warm)}
+.empty{margin:auto;padding:18px;max-width:32em;color:var(--muted);line-height:1.8}
+footer{gap:6px 16px;flex-wrap:wrap;padding:7px 20px 16px;font-size:11px}
+#busy{text-align:center;padding:30vh 26px;color:#adb5d3}
+dialog{background:#121628;color:#d7dceb;border:1px solid #4b608b;border-radius:9px;max-width:min(695px,92vw);max-height:87dvh;padding:24px 30px 22px;line-height:1.9}
+dialog::backdrop{background:#070c1dba}
+dialog h2{font-size:20px;line-height:32px}dialog h3{color:var(--iris);font-size:15px;margin:21px 0 2px}dialog p{margin:8px 0}dialog .credit{font-size:12px;color:#b1b7ce;overflow-wrap:anywhere}dialog form{float:right;margin-left:10px}
+@media (max-width:1280px){
+ .mast{padding:8px 14px}.bar{gap:8px;padding:8px 14px}.bar i{display:none}.bar label{flex-direction:column;align-items:flex-start;gap:3px;font-size:11px}
+ .bar select,.bar button{font-size:12px;min-height:29px}.bar button{align-self:end}.bar select{padding:4px 5px}
+ main{padding:8px;gap:8px}.title{padding:5px 10px;height:39px}.note{padding:5px 9px;font-size:11px}.inspector,.audit{padding:10px}
+ .tracegrid{grid-template-columns:55px minmax(0,1fr) 39px 52px;gap:0}.num,.vote{font-size:12px}.where{font-size:11px}
+ .num.hit:before{left:1px}.compact{gap:9px}.inspector p,.audit p{font-size:12px}
+}
+@media (max-width:1010px){
+ .quiet,.mark .quiet{display:none}
+ main{grid-template-columns:1fr}
+ .images canvas{height:clamp(168px,29vw,295px)}
+ #traces{height:480px}.note{font-size:12px}
+ .bar label{flex-direction:row;align-items:center;font-size:12px}
+ .bar #reveal{margin-left:0}
+}
+@media (max-width:650px){
+ .mast{align-items:flex-start;flex-direction:column;gap:8px}
+ h1{font-size:16px}.mark{gap:8px}.mark svg{width:29px;height:29px}
+ .mast button{min-height:26px;padding:4px 10px;font-size:12px}
+ .bar{gap:8px;padding:8px}.bar label{display:flex;flex-direction:column;align-items:flex-start;font-size:11px}
+ .title{height:auto;min-height:39px;flex-wrap:wrap;gap:3px;padding:6px 9px}
+ .title h2{font-size:13px}.token{font-size:12px;padding-left:8px}.images canvas{height:36vw}
+ main{padding:5px}.compact{gap:6px}
+ .compact label,.compact select,.compact button,.note{font-size:11px}
+ .inspector b,.audit b{font-size:14px}footer{padding:8px 12px}.research{display:none}
+}
+#whatif{display:flex;align-items:center;gap:6px 12px;margin-top:9px;flex-wrap:wrap;font-size:12px;color:var(--muted)}
+#pin{padding:3px 9px;min-height:26px;color:var(--iris);border-color:#616fc1;font-size:12px}
+#detail.warn{color:var(--warm)}
+#errorBounds{border-block:1px solid var(--rule);margin:8px 0;padding:5px 0 6px;font-size:12px;color:var(--muted)}
+#errorBounds summary{font-size:12.5px;color:#ced7f6;cursor:pointer;line-height:1.65}
+#errorBounds table{width:100%;border-collapse:collapse;margin:6px 0;text-align:center;font-size:12px}
+#errorBounds td,#errorBounds th{padding:4px;border-bottom:1px solid var(--rule);font-weight:400}
+#errorBounds td{color:var(--strong)}#errorBounds td:first-child,#errorBounds th:first-child{text-align:left}
+#errorBounds p{font-size:12px}
+
+body{font-family:"Segoe UI Variable Text","Segoe UI","Microsoft YaHei UI","PingFang SC",sans-serif;font-variant-numeric:tabular-nums;background:#090e1e}
+.mast .mark .nrmark{width:34px;height:34px;flex:none}.mast h1{letter-spacing:.01em}.mast,.bar{border-color:#28324f}.mast .quiet{color:#bac6e2}
+.bar{background:#10172c}.bar button,.mast button,select,#pin{border-radius:7px}.bar label,.compact label{color:#b9c5e0}
+.bar #reveal{color:#fff;background:#4657db;border-color:#6576f7;box-shadow:inset 0 1px 0 #ffffff21}
+.bar #reveal:hover{background:#3647c5}.bar #reveal[aria-pressed=true]{background:#242f56;color:#d4daff;border-color:#6779da}
+button,select,summary{transition:background-color .15s,border-color .15s,color .15s}
+section{border-radius:11px;box-shadow:0 5px 18px #05091a44}
+.title{background:#161f3b}.title h2{letter-spacing:.015em}#traces .row.current{background-color:#232c53}
+#traces .row.current .iris,.where{color:#bdc6ff}.token,.iris{color:#b1bfff}
+.mast #export{color:#e4e9ff;border-color:#475c98;background:#212f5e}.mast #export:hover{background:#304383}
+dialog{border-radius:15px;box-shadow:0 25px 85px #050815aa}
+::selection{background:#4657db;color:#fff}
+@media(max-width:650px){.mast .mark .nrmark{width:28px;height:28px}.mast h1{font-size:16px}.mast .mark .quiet{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+<style>#nrback{position:fixed!important;bottom:10px!important;right:11px!important;z-index:3450!important;height:29px!important;display:flex!important;align-items:center;gap:11px;background:#182345f0!important;padding:0 10px!important;border:1px solid #65759a!important;border-radius:6px!important;box-shadow:0 2px 8px #0e143333!important;transform:none!important}#nrback a{font:12px/1.2 "Segoe UI","Microsoft YaHei",sans-serif!important;text-decoration:none!important;color:white!important}#nrback a:hover{text-decoration:underline!important}#nrload{z-index:5000;position:fixed;inset:0;background:#101833;display:grid;place-content:center;color:#f3f5ff;font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;text-align:center;padding:20px}#nrload b{font-size:20px;letter-spacing:-.5px}#nrload a{color:#c7d3ff;font-size:14px}#nrload span{font-size:13px;color:#b0c0ef} @media print{#nrback{display:none!important}}</style></head>
+<body>
+<header class="mast">
+ <div class="mark"><svg class="nrmark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#4657E8"/><path d="M8 14V9h6m12 0h6v5M8 26v5h6m12 0h6v-5" stroke="#b9cdff" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 20h6.6l2.8-6.2 4.4 13.5 4-16.7 3.4 12.5 2-3.1h5.8" stroke="white" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg><h1>MRI 与颅内脑电联合复阅</h1><span class="quiet">局灶性癫痫</span></div>
+ <div class="inline"><span class="quiet research" id="version">公开数据 · 联合复阅</span><button id="help">说明与来源</button><button id="export">导出复核单</button></div>
+</header>
+<div class="bar" id="controls">
+ <label>病例<select id="person" aria-label="病例"></select></label>
+ <label>留出发作<select id="episode" aria-label="留出发作"></select></label>
+ <i></i>
+ <label>复阅方案<select id="mode">
+  <option value="keep">保留脑电原序</option>
+  <option value="inside">仅看原序区内项</option>
+  <option value="joint">限区联合选点</option>
+  <option value="greedy">贪心选区后截取</option>
+  <option value="equal">联合选点 · 等数</option>
+ </select></label>
+ <label>波形上限<select id="cap"><option>3</option><option>6</option><option selected>9</option><option>12</option><option>15</option><option>18</option></select></label>
+ <label>半径<select id="radius"><option value="5">5 mm</option><option value="10" selected>10 mm</option><option value="15">15 mm</option></select></label>
+ <label>中心条件<select id="field"><option value="3">3 T 灰质旁</option><option value="7">7 T 灰质旁</option><option value="any">全部接触点</option></select></label>
+ <button id="reset">复位</button>
+ <button class="action" id="reveal" aria-pressed="false">揭示早期活动</button>
+</div>
+<div id="busy" role="status">正在本机解码 MRI 与脑电波形…</div>
+<main hidden id="desk">
+ <section class="imaging">
+   <div class="title"><h2>影像复阅位置</h2><div class="inline compact"><label>底图<select id="volume" aria-label="影像底图"></select></label><span id="regionInfo"></span></div></div>
+   <div class="images" id="sites">
+    <button data-site="0" aria-label="定位中心 A"><canvas id="site0"></canvas></button>
+    <button data-site="1" aria-label="定位中心 B"><canvas id="site1"></canvas></button>
+    <button data-site="2" aria-label="定位中心 C"><canvas id="site2"></canvas></button>
+   </div>
+   <div class="note sitesNote"><span>中心轴位 · 圆内为球形邻域投影</span><span id="siteCaption">点击图像定位中心</span></div>
+   <div class="title"><h2>三平面定位<span class="token" id="loc"></span></h2><div class="inline compact"><label><input id="gm" type="checkbox">灰质叠层</label><button id="recenter">回到定位点</button></div></div>
+   <div class="images" id="mpr">
+    <canvas data-axis="0" id="plane0" aria-label="轴位" tabindex="0"></canvas>
+    <canvas data-axis="1" id="plane1" aria-label="冠状位" tabindex="0"></canvas>
+    <canvas data-axis="2" id="plane2" aria-label="矢状位" tabindex="0"></canvas>
+   </div>
+   <div class="note"><span>点击改定位 · 滚轮翻层</span><span class="mono" id="planeInfo"></span></div>
+   <div class="inspector">
+    <div class="summary"><b id="fit"></b><span id="spatialHint"></span></div>
+    <p id="reason"></p>
+    <details id="errorBounds" hidden>
+      <summary id="boundSummary"></summary>
+      <table aria-label="最少区外条数上下界">
+        <thead><tr><th>最少区外道数的界限</th><th>0.5 mm</th><th>1 mm</th><th>2 mm</th></tr></thead>
+        <tbody id="boundDetail"></tbody>
+      </table>
+      <p>固定灰质图和前九道名单，允许重选三处。整组刚体移动保持点间距离，逐点移动允许方向不同。下界大于零说明三处一定不够，上界为零表示一定放得下。其余情况仅凭界限无法判断。这里的毫米数是假设的最大位移，未测量临床误差，条目身份也可能改变。</p>
+    </details>
+    <div id="detail"></div><div id="whatif" hidden><button id="pin">将此道换入三处</button><span id="changeNote"></span></div>
+   </div>
+ </section>
+ <section class="electrical">
+  <div class="title"><h2>颅内脑电<span class="token" id="num"></span></h2>
+    <div class="inline compact"><label>时窗<select id="time"><option value="0">−4 至 +8 s</option><option value="1">0 至 +5 s</option><option value="2">−2 至 +2 s</option></select></label>
+    <label><input id="shared" type="checkbox">同幅标</label></div>
+  </div>
+  <div class="tracegrid headerow"><span>接触点</span><span id="axis"></span><span>历史</span><span>位置</span></div>
+  <div id="traces"></div>
+  <div class="note traceNote"><span>点击波形联动影像 · <em>虚线</em>为标注起始</span><span id="scale"></span></div>
+  <div class="audit"><div class="summary"><b id="score"></b><span id="state"></span></div><p id="scoreExplain"></p><div class="key" id="legend"></div></div>
+ </section>
+</main>
+<footer><span id="quality"></span><span>仅供公开数据研究演示 · 不作病灶定位、诊断或治疗决策</span></footer>
+<dialog id="about">
+ <form method="dialog"><button id="close" aria-label="关闭">关闭</button></form>
+ <h2>如何复核同一份脑电列表</h2>
+ <p>先选病例与留出的发作，再看三个位置能容纳历史排序前几条波形。点任一行，下方的 MRI 三平面跳转至该接触点。改变半径或中心约束可重新计算。点“揭示早期活动”对照留出记录，导出本次设置与接触点清单。病例和发作变化时自动隐藏参照。界面只隐藏标签，实际波形始终可见。</p>
+ <h3>如何理解区外波形</h3>
+ <p><strong>可换位</strong>表示接触点位于当前三处之外，换一个或增加影像中心可单独纳入它。<strong>无中心</strong>表示在当前半径和资格约束下，无论增加多少中心都无法纳入它。两者都保留在原排序中。点“可换位”波形后可以手动要求纳入该道，查看重新布局时换出了哪些原条目。再次点击可还原，手动试算不进入论文统计。若多个中心可覆盖同一接触点，只算一次。同一条目可投影到多个邻域，因此上排的局部计数不能直接相加。上排为球内条目在中心轴位的投影，切勿把圆内各点当作在同一层。下排为所选点在当前底图上的真实切面，蓝紫色十字标示当前浏览位置。上排选择资格可改用已配准的 7 T 灰质图。三例便携版只含 3 T T1 底图，全量版以 P12 为内置例，其余病例从同级 cases 目录按需加载，可切换本例通过展示核查的其他序列。所有底图在 3 T T1 网格上显示。更改底图不会改变中心条件。更改中心条件会改变叠加的灰质图和候选中心，不改变底图。不限组织时显示 3 T 灰质作为参考。其他序列分开调窗，配准一致性不能证明单个接触点的临床定位准确度。</p>
+ <h3>三种不同的问题</h3>
+ <p>保留脑电原序时，按其他发作中活跃次数、秩和及原通道名排序，列表固定，再实时寻找能覆盖最多条目的至多三个中心。并列时优先靠前的条目、少用中心及原标签顺序。“仅看原序区内项”会隐去区外条目，可直接查看少读了哪些波形。</p>
+ <p>限区联合选点要求恰好三个候选中心、波形必须在三个邻域内。先满足可达数量，再最大化历史活动次数和秩和。贪心对照先按未覆盖历史活动总量选区，再截到上限。等数方案把联合选点的名额降到贪心实际显示数。这三种方案使用离线计算的 3 T 条件、10 mm 邻域。可选中心距灰质体素中心不超过 5 mm。</p>
+ <h3>测量与限制</h3>
+ <p>“历史”指同人其余发作中的活跃次数，可能含时间较晚的记录。早期活动按起始后 5 秒相对基线的线长度变化取前 10%，向上取整。它是演示参照，不能等同于临床起始区。分母为本次留出记录全部活跃接触点。示例取自 15 人、138 段公开记录。共同通道经过质量检查，不代表全脑。距 3 T 灰质超过 8 mm 时只给出范围提示。位于扫描视野外、球标签未核对通过、灰质距离较大等情况应复核原始定位信息。截图中无组织背景不能证明通道无效。每行信号仅供显示，256 Hz 重采样，纵向独立缩放或同幅标。导出文件只包含当前状态，隐藏时不写入参照标签。</p>
+ <h3>来源与许可</h3>
+ <p class="credit">Lucas A, Josyula M, Petillo N et al. Penn 3T-7T Paired Epilepsy Imaging, Pennsieve Discover 662 v1 (doi.org/10.26275/aosz-hj9u), NEMAR nm000454 (doi.org/10.82901/nemar.nm000454). 描述论文见 Imtiaz T et al., Scientific Data, 2026 (doi.org/10.1038/s41597-026-07540-5)。CC BY 4.0 (creativecommons.org/licenses/by/4.0/)。本机展示使用去面部影像，经裁剪、重采样、通道重编号、滤波、截取和标注。原作者及机构未为本作品背书。无联网请求，无数据上传。</p>
+</dialog>
+<noscript>需在支持 JavaScript 和 DecompressionStream 的新版浏览器中打开。</noscript>
+<script id="casebank" type="application/json">[{"id":"P01","brain":{"file":"P01.brain","bytes":1881611,"n":2490468,"sha256":"73db7ff6d8ca544cf6388e4d9105c96e6a86d678419bf525ea1d1feb9f56ced9"},"info":{"file":"P01.review","bytes":4418367,"n":5855973,"sha256":"325b34c034250d3d3bf9235d58eada2512554662799fb19a680e11ae08d0dc1a"},"total":18},{"id":"P02","brain":{"file":"P02.brain","bytes":1982506,"n":2623916,"sha256":"f224d7e96cbe4f5c3a162d7d79ce04d97d80677cb0293feef8a52618cd2d8819"},"info":{"file":"P02.review","bytes":3581687,"n":4748255,"sha256":"4943694a0ca4ba9bc5e96733bdb463e5792920fb8b1d6664ece0b95d20b99ec7"},"total":14},{"id":"P03","brain":{"file":"P03.brain","bytes":2144193,"n":2837768,"sha256":"2bd7c54309b6993b120e03a9bcd7bba45135e5a2be66bc1edeea4b56f3f4685d"},"info":{"file":"P03.review","bytes":4867342,"n":6444636,"sha256":"d8c15c7f8444ac77095f5f7faace4b9def88efb1b1cb1b633334306d8d1450a8"},"total":7},{"id":"P04","brain":{"file":"P04.brain","bytes":1918624,"n":2544160,"sha256":"2074d7fb986fc5b28651e2703c196ae7202fa149feab2134131bbda110b74873"},"info":{"file":"P04.review","bytes":5152994,"n":6831308,"sha256":"e94d7954b0cca4d7f0e18ea830c95e88e9d776904c3716baac00687b7383c91c"},"total":2},{"id":"P05","brain":{"file":"P05.brain","bytes":2053589,"n":2717472,"sha256":"3fd38e8ca0d255481ca77d428948638cea294143c8b624cd3055a47b9c10ada3"},"info":{"file":"P05.review","bytes":4208328,"n":5569160,"sha256":"1db131865e8a0f25a47ac27ff6d66c47f2f5a7858ff628187f36258853b98de7"},"total":4},{"id":"P06","brain":{"file":"P06.brain","bytes":2018861,"n":2675672,"sha256":"d0bcf75830a3931181235d1b6983967e9230d52327a9401cdd03491fa565a08a"},"info":{"file":"P06.review","bytes":5943272,"n":7871715,"sha256":"e6df96d326fdab82b38c6c625cf49a08866b8dee93bffc0e78c1787c9a907684"},"total":5},{"id":"P07","brain":{"file":"P07.brain","bytes":1905895,"n":2526752,"sha256":"c50ad2bde7b48da5d247176452c002c20d1f8ac71afa9636d26252de781772be"},"info":{"file":"P07.review","bytes":3880665,"n":5148251,"sha256":"1bfc118cc871138bb0dce70270dfe164e58a338dcb46b22a19f4b60c35f0c239"},"total":13},{"id":"P08","brain":{"file":"P08.brain","bytes":2292797,"n":3043992,"sha256":"be43a3b59e5e3aeea95d2f0945b62e02ee139a5529e1e8c3ecb83236f5c20d80"},"info":{"file":"P08.review","bytes":2919485,"n":3876250,"sha256":"55f4d155ee06fe51e0604d2009ec7076081f574c581a41a7b62bb101fd7d9673"},"total":20},{"id":"P09","brain":{"file":"P09.brain","bytes":2344357,"n":3107400,"sha256":"28bb0569d759639241cb880ac218dffb46401491895ab48afb70404456affaf0"},"info":{"file":"P09.review","bytes":7503605,"n":9938068,"sha256":"8f569448170a68a64fb965726c80853ad3013bdb0b145d36226c931d4ff57784"},"total":10},{"id":"P10","brain":{"file":"P10.brain","bytes":1976356,"n":2622340,"sha256":"26783a7d1051822006d6e8b20198aa48c372686b9fa7c8c8c8076d0677e7602a"},"info":{"file":"P10.review","bytes":4011007,"n":5322144,"sha256":"b5b1a7b89f0f60090df848eb7dbf9fabad8575a68870753e24394b41ae58bfaf"},"total":17},{"id":"P11","brain":{"file":"P11.brain","bytes":2032605,"n":2695000,"sha256":"11563ff1c98a3b85672f45eeed87ebb0f85a9020ab2b3b88e4f15c9ed48acf90"},"info":{"file":"P11.review","bytes":7665948,"n":10159945,"sha256":"fcd2029d7ec303b0b063829bba4842a94943b0bd8f1855fc333ac74653d18143"},"total":13},{"id":"P12","brain":{"file":"P12.brain","bytes":2383683,"n":3163220,"sha256":"63c00b87d833c71c1239edfe286220b8ef8c29f8baa3dfb8f72593112e5972a8"},"info":{"file":"P12.review","bytes":6522397,"n":8640785,"sha256":"703e78ac4de4d34b2e56908967ca4f74de396d7096a343b42a08528b1181d608"},"total":3},{"id":"P13","brain":{"file":"P13.brain","bytes":1730692,"n":2292380,"sha256":"87e211da135d1a74dda47cc4aa0418b67c2bc4157b3023750c36099c4c8519f3"},"info":{"file":"P13.review","bytes":5270634,"n":6984437,"sha256":"f42cfa70c75fcf24e4821037b40ea394a675e0ab31abf26afde7311399017d7d"},"total":5},{"id":"P14","brain":{"file":"P14.brain","bytes":1719098,"n":2277824,"sha256":"617663456f859e6960ef72565bf6f2918afcbf3bbcc6d16f48ad1d57437582dd"},"info":{"file":"P14.review","bytes":3680416,"n":4875714,"sha256":"29c2bb350dc30eb4cf718b1172c82ee231efdadf43e42fdd518a0a9c58a6e3b1"},"total":4},{"id":"P15","brain":{"file":"P15.brain","bytes":1953335,"n":2587172,"sha256":"a9dab96244d4ddce5ca5c6f63fd325b310fa537e420cddd6d3deda20adaea569"},"info":{"file":"P15.review","bytes":5370310,"n":7111678,"sha256":"f9aba224f00348e727d634212aceece6a703fc5ca92bdec5863d78b702c7b79a"},"total":3}]</script>
+<script>"use strict";
+/* Map a retained priority list onto at most three windows. No event target is used here. */
+const ReviewEngine=(()=>{
+  const pop=n=>{let k=0;for(;n;n&=n-1)k++;return k};
+  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+  const dist=(p,q)=>Math.hypot(...p.map((v,j)=>v-q[j]));
+  function place(ids,rows,gates,required=null) {
+    const k=ids.length, bit=ids.map((_,i)=>1<<(k-i-1)), atoms=new Map(ids.map((v,j)=>[v,bit[j]]));
+    const centers=[],sets=[],seen=new Set();let reach=0;
+    for(let i=0;i<rows.length;i++){
+      if(!gates[i])continue;
+      let b=0;for(const t of rows[i])b|=atoms.get(t)||0;
+      if(b && !seen.has(b)){sets.push(b);centers.push(i);seen.add(b);reach|=b}
+    }
+    const need=required===null?0:atoms.get(required);
+    if(required!==null && (!need || !(reach&need)))throw Error('指定接触点没有合格的中心');
+    let best=0,counts=0,pick=[];
+    const accept=(m,a,b,c)=>{
+      if(need && !(m&need))return;
+      const n=pop(m);
+      if(n>counts || (n===counts && m>best)) {
+        counts=n;best=m;pick=[a,b,c].filter(v=>v!==undefined).map(i=>centers[i]);
+      }
+    };
+    const len=sets.length;
+    for(let i=0;i<len;i++)accept(sets[i],i);
+    if(best!==reach)for(let i=0;i<len-1;i++)for(let j=i+1;j<len;j++)accept(sets[i]|sets[j],i,j);
+    if(best!==reach)for(let i=0;i<len-2;i++)for(let j=i+1;j<len-1;j++)for(let h=j+1;h<len;h++)accept(sets[i]|sets[j]|sets[h],i,j,h);
+    const memo=new Map([[0,0]]), choices=bit.map(z=>sets.filter(x=>x&z));
+    function minimum(left){
+      if(memo.has(left))return memo.get(left);
+      let options=null;
+      for(let i=0;i<k;i++)if((left&bit[i])&&(!options||choices[i].length<options.length))options=choices[i];
+      let v=k+1;
+      for(const s of options)v=Math.min(v,1+minimum(left&~s));
+      memo.set(left,v);return v;
+    }
+    const outside=ids.filter((v,i)=>!(best&bit[i])),unreachable=ids.filter((v,i)=>!(reach&bit[i]));
+    return {centers:pick,outside,unreachable,minimum:unreachable.length?null:minimum(reach)};
+  }
+  function decide(subject,event,config){
+    const {mode,cap}=config, primary=mode==='keep'||mode==='inside';
+    const field=primary?config.field:'3', radius=primary?config.radius:10;
+    const g=field==='7'?subject.gate7:field==='any'?subject.gate.map(()=>1):subject.gate;
+    if(field==='7'&&!subject.field)throw Error('该例不支持 7 T 组织图');
+    const ref=event.caps[cap],requested=event.list.slice(0,cap);
+    const links=subject.neighbors[radius];
+    let ids,centers,outside=[],unreachable=[],minimum=null,usual=[];
+    if(primary){
+      const regular=place(requested,links,g);
+      const answer=config.pin==null?regular:place(requested,links,g,config.pin);
+      usual=regular.outside;centers=answer.centers;outside=answer.outside;unreachable=answer.unreachable;minimum=answer.minimum;
+      if(config.pin==null&&field==='3'&&radius===10 && (!same(centers,ref.pc)||!same(outside,ref.out)||!same(unreachable,ref.unreachable)||minimum!==ref.minN)){
+        throw Error('预计算与本机计算不一致，已停止显示');
+      }
+      ids=mode==='inside'?requested.filter(i=>!outside.includes(i)):requested;
+    }else if(mode==='joint'){ids=ref.x;centers=ref.ct}
+    else if(mode==='greedy'){ids=ref.gp;centers=ref.gc}
+    else if(mode==='equal'){ids=ref.ep;centers=ref.ec}
+    else throw Error('未知方案');
+    const membership={};
+    for(const i of ids){
+      const options=centers.map((c,u)=>links[c].includes(i)?u:-1).filter(v=>v>=0);
+      const nearest=options.slice().sort((a,b)=>dist(subject.points[centers[a]],subject.points[i])-dist(subject.points[centers[b]],subject.points[i]))[0];
+      membership[i]={options,nearest,name:options.length?options.map(v=>'ABC'[v]).join('/'):(unreachable.includes(i)?'无中心':'可换位')};
+      if((!options.length)!==outside.includes(i)||!event.channels.includes(i))throw Error('波形或邻域校验失败');
+    }
+    return {ids,requested,usual,centers,outside,unreachable,minimum,membership,field,radius,primary,
+            replaced:requested.filter(i=>!ids.includes(i)),inside:requested.filter(i=>!outside.includes(i))};
+  }
+  function grade(ids,event){
+    const hits=ids.filter(i=>event.target.includes(i));
+    return {hit:hits.length,total:event.target.length,items:hits};
+  }
+  return {place,decide,dist,grade};
+})();
+if(typeof module!=='undefined'&&module.exports)module.exports=ReviewEngine;
+</script>
+<script>"use strict";
+(()=>{
+const $=id=>document.getElementById(id), text=(id,t)=>{$(id).textContent=t};
+const bank=JSON.parse($('casebank').textContent), small=bank.length===3;
+$('casebank').remove();
+const colors={a:'#9ca9ff',b:'#ffc17f',c:'#d8bafd',hit:'#ff96ad',fg:'#f4f5fe',mute:'#b6c2df',bg:'#03040b'};
+const axes=[{u:0,v:1,w:2,left:'R',right:'L',top:'A',bottom:'P',title:'轴位'},
+ {u:0,v:2,w:1,left:'R',right:'L',top:'S',bottom:'I',title:'冠状位'},
+ {u:1,v:2,w:0,left:'A',right:'P',top:'S',bottom:'I',title:'矢状位'}];
+const clamp=(x,a,b)=>Math.max(a,Math.min(x,b));
+function option(v,t){const el=document.createElement('option');el.value=v;el.textContent=t;return el}
+const volumeNames={t1:'3 T T1',t2:'3 T T2',fl:'3 T FLAIR',t7:'7 T T1'};
+const state={volumes:{},s:null,e:null,display:null,volume:null,tissue:null,waves:null,ready:false,epoch:0,show:false,
+ current:null,pin:null,cursor:null,anchor:null,site:-1,views:[],rows:[],redraw:0};
+function configure(){return {mode:$('mode').value,cap:Number($('cap').value),radius:Number($('radius').value),field:$('field').value,pin:state.pin}}
+const lab=i=>state.s.labels[i], active=i=>state.show&&state.e.target.includes(i);
+const outcome=(ids)=>ReviewEngine.grade(ids,state.e);
+const local=()=>state.display;
+const num=x=>String(x).padStart(2,'0');
+function lock(on){
+  $('desk').hidden=on;$('busy').hidden=!on;state.ready=!on;
+  for(const el of document.querySelectorAll('#controls select,#controls button,#export')) el.disabled=on;
+}
+function fail(error){
+  lock(true);text('busy','载入停止。请使用支持本地解压的新版 Edge 或 Chrome，或重新解压完整样机。 '+error.message);
+  $('person').disabled=false;$('reset').disabled=false;
+}
+function protect(f){return (...a)=>{try{return f(...a)}catch(error){fail(error)}}}
+async function inflate(str){
+ const s=atob(str),bytes=new Uint8Array(s.length);
+ for(let i=0;i<s.length;i++)bytes[i]=s.charCodeAt(i);
+ const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+ return await new Response(stream).arrayBuffer();
+}
+let opened=null,localFile=null;
+function attachCase(s){
+ if(s.id!==$('person').value)return;
+ opened=s;
+ $('episode').replaceChildren(...s.episodes.map(e=>option(e.num,num(e.num)+' / '+num(s.total))));
+ if(s.id==='P12'||s.id==='P06')$('episode').value='2';
+ loadEvent();
+}
+window.provideLocalCase=protect(s=>{
+ if(s.id!==$('person').value)return;
+ const entry=bank.find(x=>x.id===s.id);
+ if(!entry||entry.total!==s.episodes.length)throw Error('病例索引不一致');
+ attachCase(s)
+});
+async function nrread(p){
+ const r=await fetch(p.file,{credentials:'omit'})
+ if(!r.ok)throw Error('读取失败 '+r.status)
+ if(!window.DecompressionStream)throw Error('请升级浏览器')
+ const b=await r.arrayBuffer(),v=new Uint8Array(b)
+ const t=(v[0]===31&&v[1]===139)?await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer():b
+ if(t.byteLength!==p.n)throw Error('文件长度异常')
+ if(globalThis.crypto?.subtle){const h=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',t)),c=>c.toString(16).padStart(2,'0')).join('');if(h!==p.sha256)throw Error('示教数据校验失败')}
+ return new TextDecoder('utf-8',{fatal:true}).decode(t)
+}
+async function nrpair(p){const load=d=>nrread({...d,file:'data/'+d.file}).then(t=>JSON.parse(t));const [brain,info]=await Promise.all([load(p.brain),load(p.info)]);return {...info,...brain}}
+function configurePerson(){
+ const s=bank.find(c=>c.id===$('person').value);lock(true);text('busy','正在加载 '+s.id+' 的影像与波形…');
+ opened=null;const serial=++state.epoch;
+ nrpair(s).then(obj=>{if(serial===state.epoch)window.provideLocalCase(obj)}).catch(e=>{if(serial===state.epoch)fail(e)})
+}
+async function loadEvent(){
+ const s=opened;
+ const e=s.episodes.find(ep=>ep.num===Number($('episode').value));
+ const token=++state.epoch;
+ lock(true);text('busy','正在本机解码 '+s.id+' 的 MRI 和颅内脑电…');
+ try{
+   const reuse=s===state.s&&state.volume;
+   const [m,g,w]=await Promise.all([reuse?null:inflate(s.mri),reuse?null:inflate(s.mask),inflate(e.wave)]);
+   if(token!==state.epoch)return;
+   if(!reuse){
+     if(s.dims.reduce((a,b)=>a*b,1)!==m.byteLength||m.byteLength!==g.byteLength)throw Error('体数据尺寸错误');
+     const entries=Object.entries(s.extras||{});
+     const unpacked=await Promise.all(entries.map(([,str])=>inflate(str)));
+     if(token!==state.epoch)return;
+     const volumes={t1:new Uint8Array(m)};
+     entries.forEach(([id],i)=>{
+       if(unpacked[i].byteLength!==m.byteLength)throw Error('扩展序列尺寸不一致');
+       volumes[id]=new Uint8Array(unpacked[i])
+     });
+     state.volumes=volumes;state.volume=volumes.t1;state.tissue=new Uint8Array(g);
+     $('volume').replaceChildren(...Object.keys(volumes).map(k=>option(k,volumeNames[k])));
+     $('volume').value='t1';$('volume').disabled=entries.length===0;
+   }
+   if(w.byteLength!==e.channels.length*3072*2)throw Error('显示波形长度错误');
+   state.s=s;state.e=e;state.waves=new Int16Array(w);state.show=false;state.current=null;
+   if(!s.field&&$('field').value==='7')$('field').value='3';
+   $('field').querySelector('[value="7"]').disabled=!s.field;
+   lock(false);$('episode').disabled=small;
+   text('quality',s.id+'  ·  合格 '+s.labels.length+' / 共同良好 '+s.ncommon+' 道  ·  原采样 '+e.fs+
+     ' Hz  ·  '+(s.field?'7 T 配准 Dice '+s.reg.toFixed(3):'7 T 配准未达标')+(s.flag?'  ·  坐标差异提示':'')+(small?'  ·  三例精选':''));
+   rebuild(true);
+ }catch(error){if(token===state.epoch)fail(error)}
+}
+function rebuild(first=false,keepPin=false){
+ if(!state.ready)return;
+ if(!keepPin)state.pin=null;
+ const cfg=configure();
+ const primary=cfg.mode==='keep'||cfg.mode==='inside';
+ for(const id of ['radius','field'])$(id).disabled=!primary;
+ if(!primary){$('radius').value='10';$('field').value='3'}
+ state.display=ReviewEngine.decide(state.s,state.e,cfg);
+ const d=local(), prev=state.current;
+ const chosen=!first&&d.ids.includes(prev)?prev:d.ids[0];
+ state.current=chosen??null;
+ state.site=-1;
+ if(state.current==null&&d.centers.length)state.site=0;
+ const anchor=state.current??d.centers[0]??d.requested[0];
+ setCursor(anchor);
+ updateText();rebuildRows();schedule();
+}
+function setCursor(idx){
+ state.anchor=idx;state.cursor=state.s.points[idx].map(Math.round);
+}
+function selectRow(i){
+ state.current=i;state.site=-1;setCursor(i);updateText();styleRows();schedule();
+}
+function siteChoice(j){
+ const c=local().centers[j];if(c===undefined)return;
+ state.site=j;state.current=null;setCursor(c);updateText();styleRows();schedule();
+}
+function boundsAvailable(d,cfg){
+ return d.primary&&cfg.cap===9&&String(d.field)==='3'&&d.radius===10&&state.pin===null
+}
+function explainBounds(d,cfg,e){
+ const visible=boundsAvailable(d,cfg), panel=$('errorBounds');
+ panel.hidden=!visible;
+ if(!visible){panel.open=false;return}
+ const [low,high]=e.bounds.individual[1];
+ const printed=([a,b])=>a===b?String(a):a+'–'+b;
+ const verdict=low>0?'三处仍不足':high===0?'三处仍足够':'无法保证三处是否足够';
+ text('boundSummary','逐点偏移 ≤ 1 mm 的假设  ·  '+verdict+'  ·  最少区外 '+printed([low,high])+' 道');
+ $('boundDetail').replaceChildren();
+ for(const [key,label] of [['rigid','整组刚体移动'],['individual','逐点移动']]){
+   const tr=document.createElement('tr');
+   for(const s of [label,...e.bounds[key].map(printed)]){
+     const td=document.createElement('td');td.textContent=s;tr.append(td)
+   }
+   $('boundDetail').append(tr)
+ }
+}
+function updateText(){
+ const s=state.s,e=state.e,d=local(),cfg=configure();
+ explainBounds(d,cfg,e);
+ const field=d.field==='any'?'不限组织':d.field+' T 灰质旁';
+ text('regionInfo',field+'  ·  '+d.radius+' mm  ·  '+d.centers.length+' / 3 处');
+ text('siteCaption',volumeNames[$('volume').value]+' · 点击上图定位中心');
+ text('loc',(state.site>=0?'中心 '+('ABC'[state.site])+'  ':'')+lab(state.anchor));
+ text('num',d.ids.length+' / '+cfg.cap+' 道');
+ const n=d.outside.length,u=d.unreachable.length;
+ const outside=d.outside.map(lab);
+ if(d.primary){
+   text('fit',n?'三处之外还有 '+n+' 道':'前 '+cfg.cap+' 道均在邻域内');
+   $('fit').className=n?'warm':'iris';
+   text('spatialHint',u?'任何数量的合格中心均无法全部覆盖':'全部覆盖至少需要 '+d.minimum+' 处');
+   text('reason',(n?
+    '其中 '+(n-u)+' 道可换位纳入，'+u+' 道附近没有合格中心。':'三个位置以内可覆盖列表中的所有接触点。')+
+    (cfg.mode==='inside'?'当前只显示区内项，隐藏 '+n+' 道。':'已保留全部 '+cfg.cap+' 道的原排序。'));
+ }else{
+   text('fit','限区显示 '+d.ids.length+' 道');
+   $('fit').className='iris';
+   text('spatialHint','与原序前 '+cfg.cap+' 道相比有 '+d.replaced.length+' 道未列出');
+   text('reason',cfg.mode==='greedy'?'按未覆盖的历史活动次数逐处选中心，再按优先级截取。':cfg.mode==='equal'?
+    '仅用贪心对照实际纳入的名额，重新选择三个中心。':'先满足可达名额，再使显示条目的历史活动次数之和最大。');
+ }
+ let desc=state.site>=0?'正在定位影像中心 '+('ABC'[state.site])+' · '+lab(state.anchor):'';
+ if(state.current!==null){
+   const member=d.membership[state.current],p=s.points[state.current];
+   const textD=member.options.length?'距最近中心 '+ReviewEngine.dist(p,s.points[d.centers[member.nearest]]).toFixed(1)+' mm':
+      (member.name==='可换位'?'可改选其他合格中心':'当前条件下没有可用中心');
+   desc='当前 '+lab(state.current)+' · '+member.name+' · '+textD;
+ }else if(state.site<0)desc='以原序首位 '+lab(state.anchor)+' 作为浏览参考';
+ const idx=state.anchor;
+ const flags=[];
+ if(!s.inFov[idx])flags.push('超出源视野');
+ if(!s.verified[idx])flags.push('球标签未通过');
+ if(s.gm3[idx]>8)flags.push('距 3 T 灰质 > 8 mm');
+ $('detail').classList.toggle('warn',flags.length>0);
+ text('detail',desc+' · '+(flags.length?flags.join(' · ')+'，请核对坐标':'距 3 T 灰质 '+s.gm3[idx].toFixed(1)+' mm'));
+ const swap=cfg.mode==='keep'&&state.current!==null&&d.outside.includes(state.current)&&!d.unreachable.includes(state.current);
+ $('whatif').hidden=state.pin===null&&!swap;
+ text('pin',state.pin===null?'将此道换入三处':'还原自动布局');
+ const moved=d.outside.filter(i=>!d.usual.includes(i)).map(lab);
+ text('changeNote',state.pin===null?'手动试算只改影像位置，波形原序不变':'已指定 '+lab(state.pin)+' · 原区内转为区外 '+(moved.join('、')||'无'));
+ text('reveal',state.show?'隐藏早期活动':'揭示早期活动');
+ $('reveal').setAttribute('aria-pressed',String(state.show));
+ if(state.show){
+   const q=outcome(d.ids),r=outcome(d.requested),o=outcome(d.outside);
+   text('score','覆盖 '+q.hit+' / '+q.total+' 个活跃接触点');
+   text('state','本段覆盖率 '+(100*q.hit/q.total).toFixed(1)+'%');
+   text('scoreExplain',d.primary?'原排序前 '+cfg.cap+' 道中，区内有 '+(r.hit-o.hit)+' 个活跃点，区外有 '+o.hit+' 个。'+
+     (o.hit?'区外活跃点为 '+o.items.map(lab).join('、')+'。':''):'相同显示数量下，直接脑电排序覆盖 '+outcome(e.list.slice(0,d.ids.length)).hit+' / '+q.total+' 个活跃接触点。');
+ }else{
+   text('score','留出参照已隐藏');
+   text('state','其余 '+(s.total-1)+' 段用于排序');
+   text('scoreExplain','“历史”为该点在其他发作中的活跃次数。揭示后对照本段线长度变化前 10% 的接触点。');
+ }
+ const legend=[['iris','位于邻域内']];
+ if(d.primary)legend.push(['warm','可换位纳入'],['violet','无合格中心']);
+ if(state.show)legend.push(['pink','留出早期活动']);
+ $('legend').replaceChildren(...legend.map(([style,t])=>{const el=document.createElement('span');el.className=style;el.textContent=t;return el}));
+}
+function rebuildRows(){
+ const list=$('traces'),d=local(),e=state.e;
+ state.rows=d.ids.map(i=>{
+   const pos=e.channels.indexOf(i),mem=d.membership[i],el=document.createElement('button');
+   el.type='button';el.dataset.contact=i;
+   const cls=mem.options.length?'':d.unreachable.includes(i)?' blocked':' swap';
+   el.className='row tracegrid'+cls;
+   const name=document.createElement('span'),pic=document.createElement('canvas'),count=document.createElement('span'),spatial=document.createElement('span');
+   name.textContent=lab(i);count.className='vote';count.textContent=e.counts[pos]+'/'+(state.s.total-1);
+   spatial.className='where';spatial.textContent=mem.name;
+   el.append(name,pic,count,spatial);
+   el.addEventListener('click',()=>selectRow(i));
+   return {el,pic,i,name,pos,scale:state.e.scales[pos],wave:state.waves.subarray(pos*3072,(pos+1)*3072)};
+ });
+ list.replaceChildren(...state.rows.map(r=>r.el));
+ if(!state.rows.length){
+   const el=document.createElement('div');el.className='empty';el.textContent='没有优先波形落在这些邻域内。可切回“保留脑电原序”查看区外波形。';list.append(el)
+ }
+ list.scrollTop=0;styleRows();
+}
+function styleRows(){
+ for(const row of state.rows){
+   row.el.classList.toggle('current',row.i===state.current);
+   row.el.setAttribute('aria-pressed',String(row.i===state.current));
+   row.name.className='num'+(active(row.i)?' hit':'');
+   row.el.title=lab(row.i)+' · 本行峰值约 '+(row.scale*32760).toFixed(1)+' µV'+(active(row.i)?' · 留出早期活动':'');
+ }
+}
+function canvas(node){
+ const dpr=Math.min(2.5,window.devicePixelRatio||1);
+ const w=Math.max(1,Math.round(node.clientWidth)),h=Math.max(1,Math.round(node.clientHeight));
+ const ww=Math.round(w*dpr),hh=Math.round(h*dpr);
+ if(node.width!==ww||node.height!==hh){node.width=ww;node.height=hh}
+ const ctx=node.getContext('2d');
+ ctx.setTransform(ww/w,0,0,hh/h,0,0);ctx.clearRect(0,0,w,h);
+ return [ctx,w,h];
+}
+const scratch=document.createElement('canvas');
+function raster(ctx,w,h,axis,mid,zoom,gm){
+ const [dx,dy,dz]=state.s.dims,stride=[dy*dz,dz,1];
+ const {u,v,w:z}=axis,sz=state.s.dims;
+ const nw=zoom||sz[u],nh=zoom||sz[v],mx=zoom?mid[u]:(nw-1)/2,my=zoom?mid[v]:(nh-1)/2;
+ const factor=Math.min(w/nw,h/nh);
+ scratch.width=nw;scratch.height=nh;
+ const g=scratch.getContext('2d'),pix=g.createImageData(nw,nh),raw=pix.data;
+ const x0=Math.round(mx+(nw-1)/2),y0=Math.round(my+(nh-1)/2);
+ const iz=clamp(Math.round(mid[z]),0,sz[z]-1);
+ for(let j=0,off=0;j<nh;j++)for(let i=0;i<nw;i++,off+=4){
+   const x=x0-i,y=y0-j;
+   const ok=x>=0&&x<sz[u]&&y>=0&&y<sz[v];
+   const at=x*stride[u]+y*stride[v]+iz*stride[z];
+   const q=ok?state.volume[at]:0;
+   const tissue=ok&&gm&&(state.tissue[at]&(local().field==='7'?2:1));
+   raw[off]=tissue?Math.round(.78*q+6):q;
+   raw[off+1]=tissue?Math.round(.78*q+60):q;
+   raw[off+2]=tissue?Math.round(.78*q+52):q;raw[off+3]=255;
+ }
+ g.putImageData(pix,0,0);
+ const ox=(w-nw*factor)/2,oy=(h-nh*factor)/2;
+ ctx.fillStyle=colors.bg;ctx.fillRect(0,0,w,h);
+ ctx.imageSmoothingEnabled=true;ctx.drawImage(scratch,ox,oy,nw*factor,nh*factor);
+ return {xy:p=>[ox+(x0-p[u]+.5)*factor,oy+(y0-p[v]+.5)*factor],
+         inv:(x,y)=>[x0-(x-ox)/factor+.5,y0-(y-oy)/factor+.5],factor,axis};
+}
+function ink(ctx,t,x,y,col=colors.fg,align='left',size=11){
+ ctx.save();ctx.font='500 '+size+'px "Microsoft YaHei UI",Arial,sans-serif';ctx.textAlign=align;ctx.textBaseline='middle';
+ ctx.lineWidth=3;ctx.strokeStyle='#03040add';ctx.strokeText(t,x,y);ctx.fillStyle=col;ctx.fillText(t,x,y);ctx.restore();
+}
+function dot(ctx,x,y,r,color,fill=false){
+ ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);ctx.strokeStyle='#0a0f24';ctx.lineWidth=3;ctx.stroke();
+ if(fill){ctx.fillStyle=color;ctx.fill()}else{ctx.strokeStyle=color;ctx.lineWidth=1.5;ctx.stroke()}
+}
+function paintImages(){
+ const s=state.s,d=local(),p=state.cursor;
+ for(let a=0;a<3;a++){
+   const node=$('site'+a),[ctx,w,h]=canvas(node),center=d.centers[a];
+   node.parentElement.disabled=center===undefined;
+   if(center===undefined){
+     ctx.fillStyle=colors.bg;ctx.fillRect(0,0,w,h);ink(ctx,'未使用',w/2,h/2,colors.mute,'center');continue;
+   }
+   const mid=s.points[center],geo=raster(ctx,w,h,axes[0],mid,95,$('gm').checked);
+   const [cx,cy]=geo.xy(mid);
+   dot(ctx,cx,cy,d.radius*geo.factor,colors.a);
+   const keys=d.ids.filter(i=>d.membership[i].options.includes(a));
+   for(const i of keys){
+     const [x,y]=geo.xy(s.points[i]);dot(ctx,x,y,2.4,active(i)?colors.hit:colors.a,true);
+     if(i===state.current)dot(ctx,x,y,5,colors.fg);
+   }
+   if(state.site===a){ctx.strokeStyle=colors.a;ctx.lineWidth=3;ctx.strokeRect(1,1,w-2,h-2)}
+   ink(ctx,'ABC'[a]+'  '+lab(center),8,13,colors.a,'left',w<147?10:12);
+   ink(ctx,keys.length+' 道',w-8,h-13,colors.fg,'right');
+   ink(ctx,'R',7,h/2,colors.mute);ink(ctx,'L',w-7,h/2,colors.mute,'right');
+   // Metric scale drawn in the same 1-mm grid as the anatomy.
+   ctx.fillStyle=colors.fg;ctx.fillRect(8,h-9,geo.factor*10,2);
+   if(w>142)ink(ctx,'10 mm',9,h-19,colors.fg,'left',9)
+ }
+ for(let a=0;a<3;a++){
+   const [ctx,w,h]=canvas($('plane'+a)),ax=axes[a],geo=raster(ctx,w,h,ax,p,null,$('gm').checked);
+   state.views[a]=geo;const [x,y]=geo.xy(p);
+   ctx.beginPath();ctx.strokeStyle='#a7b4ffcf';ctx.lineWidth=.9;
+   ctx.moveTo(x,0);ctx.lineTo(x,y-5);ctx.moveTo(x,y+5);ctx.lineTo(x,h);
+   ctx.moveTo(0,y);ctx.lineTo(x-5,y);ctx.moveTo(x+5,y);ctx.lineTo(w,y);ctx.stroke();
+   const original=s.points[state.anchor];
+   if(Math.abs(original[ax.w]-p[ax.w])<=.51){
+     const [tx,ty]=geo.xy(original);dot(ctx,tx,ty,3.3,state.current!==null&&active(state.current)?colors.hit:colors.a)
+   }
+   ink(ctx,ax.title,7,13);ink(ctx,ax.left,7,h/2,colors.a);ink(ctx,ax.right,w-7,h/2,colors.a,'right');
+   ink(ctx,ax.top,w/2,11,colors.mute,'center');ink(ctx,ax.bottom,w/2,h-11,colors.mute,'center');
+   if(w>120)ink(ctx,(p[ax.w]+1)+'/'+s.dims[ax.w],w-6,13,colors.mute,'right',10);
+ }
+ text('planeInfo','距定位点 '+ReviewEngine.dist(p,s.points[state.anchor]).toFixed(1)+' mm');
+}
+function paintWaves(){
+ const [start,end,step]=[[-4,8,2],[0,5,1],[-2,2,1]][Number($('time').value)];
+ const axis=$('axis'),shared=$('shared').checked;
+ const peak=Math.max(.001,...state.rows.map(row=>row.scale*32760));
+ const L=(start+4)*256,R=(end+4)*256;
+ axis.replaceChildren();
+ for(let j=start;j<=end;j+=step){
+   const el=document.createElement('span');el.textContent=(j>0?'+':'')+j+(j===end?' s':'');
+   el.style.left=((j-start)/(end-start)*100)+'%';if(!j)el.style.color=colors.b;axis.append(el);
+ }
+ const list=$('traces'),rowH=Math.max(42,Math.floor(list.clientHeight/Math.max(1,state.rows.length)));
+ list.style.setProperty('--waveh',Math.max(40,rowH-2)+'px');
+ for(const row of state.rows){
+   const [ctx,w,h]=canvas(row.pic);
+   const y=h/2,scale=(h*.435)*(shared?row.scale/peak:1/32760);
+   ctx.strokeStyle='#253254';ctx.lineWidth=.7;ctx.beginPath();
+   for(let t=start;t<=end;t++){
+     const x=(t-start)/(end-start)*w;ctx.moveTo(x,0);ctx.lineTo(x,h)
+   }
+   ctx.moveTo(0,y);ctx.lineTo(w,y);ctx.stroke();
+   const onset=clamp(-start/(end-start)*w,1,w-1);
+   ctx.strokeStyle=colors.b;ctx.lineWidth=1;ctx.beginPath();ctx.setLineDash([3,3]);ctx.moveTo(onset,0);ctx.lineTo(onset,h);ctx.stroke();ctx.setLineDash([]);
+   ctx.strokeStyle=active(row.i)?colors.hit:row.i===state.current?colors.a:'#d7def9';
+   ctx.lineWidth=.88;ctx.beginPath();
+   // Render every display sample. Avoid dropping short peaks by connecting all temporal samples.
+   for(let i=L;i<R;i++){const xx=(i-L)/(R-1-L)*w,yy=y-scale*row.wave[i];if(i===L)ctx.moveTo(xx,yy);else ctx.lineTo(xx,yy)}
+   ctx.stroke();
+ }
+ text('scale',shared?'统一 ±'+Math.round(peak)+' µV':'逐道缩放 · 悬停查看峰值')
+}
+function schedule(){
+ if(state.redraw)cancelAnimationFrame(state.redraw);
+ state.redraw=requestAnimationFrame(protect(()=>{state.redraw=0;if(state.ready){paintImages();paintWaves()}}));
+}
+function exportReport(){
+ if(!state.ready)return;
+ const s=state.s,e=state.e,d=local(),cfg=configure();
+ const out={用途:'公开数据回顾性研究，不能用作临床结论',来源:['10.26275/aosz-hj9u','10.82901/nemar.nm000454'],
+  版本:'MRI-iEEG 1.2',底图:volumeNames[$('volume').value],病例:s.id,记录:e.num,总记录:s.total,设置:cfg,实际中心条件:d.field,实际半径毫米:d.radius,
+  手动试算指定:state.pin===null?null:lab(state.pin),中心:d.centers.map(lab),实际显示数:d.ids.length,直接排序前列:d.requested.map(lab),
+  条目:d.ids.map(i=>({接触点:lab(i),位置:d.membership[i].name,原视野内:!!s.inFov[i],球标签一致:!!s.verified[i],三T灰质距离毫米:s.gm3[i]>8?'>8':s.gm3[i],其他发作活跃次数:e.counts[e.channels.indexOf(i)]})),
+  揭示参照:state.show};
+ if(d.primary)Object.assign(out,{原序区外:d.outside.map(lab),无中心:d.unreachable.map(lab),完整包含最少位置数:d.minimum??'不可达'});
+ else out.原序未列入=d.replaced.map(lab);
+ if(boundsAvailable(d,cfg))out.定位敏感性={指标:'固定灰质图与前九道，最少区外道数的下界与上界，非置信区间',位移上限毫米:[0.5,1,2],整组刚体:e.bounds.rigid,逐点移动:e.bounds.individual};
+ if(state.show){
+   out.参照定义='发作后前5秒相对基线线长度变化的最高十分之一';
+   out.参照总数=e.target.length;out.本次显示活跃项=outcome(d.ids).items.map(lab);
+   if(d.primary)out.区外活跃项=outcome(d.outside).items.map(lab);
+ }
+ const url=URL.createObjectURL(new Blob([JSON.stringify(out,null,2)],{type:'application/json;charset=UTF-8'}));
+ const a=document.createElement('a');a.href=url;a.download=['Review',s.id,num(e.num),cfg.mode,'K'+cfg.cap,'R'+d.radius,d.field,state.show?'shown':'hidden'].join('_')+'.json';
+ document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),2500);
+}
+for(let j=0;j<3;j++){
+ const node=$('plane'+j);
+ node.addEventListener('click',ev=>{
+   if(!state.ready)return;
+   const map=state.views[j],ax=map.axis,[x,y]=map.inv(ev.offsetX,ev.offsetY);
+   state.cursor[ax.u]=clamp(Math.round(x),0,state.s.dims[ax.u]-1);
+   state.cursor[ax.v]=clamp(Math.round(y),0,state.s.dims[ax.v]-1);schedule()
+ });
+ const step=delta=>{const k=axes[j].w;state.cursor[k]=clamp(state.cursor[k]+delta,0,state.s.dims[k]-1);schedule()};
+ node.addEventListener('wheel',ev=>{if(state.ready&&!ev.ctrlKey&&ev.deltaY){ev.preventDefault();step(-Math.sign(ev.deltaY))}},{passive:false});
+ node.addEventListener('keydown',ev=>{if(!state.ready)return;if(['ArrowUp','ArrowDown'].includes(ev.key)){ev.preventDefault();step(ev.key==='ArrowUp'?1:-1)}});
+ $('site'+j).parentElement.addEventListener('click',()=>siteChoice(j));
+}
+function reset(){
+ for(const [id,v] of Object.entries({cap:'9',mode:'keep',radius:'10',field:'3',time:'0'}))$(id).value=v;
+ $('gm').checked=false;$('shared').checked=false;state.show=false;
+ if(state.ready){$('volume').value='t1';state.volume=state.volumes.t1;rebuild(true)}else configurePerson();
+}
+$('pin').addEventListener('click',protect(()=>{
+ state.pin=state.pin===null?state.current:null;
+ rebuild(false,true);
+}));
+$('reset').addEventListener('click',protect(reset));
+$('export').addEventListener('click',protect(exportReport));
+$('reveal').addEventListener('click',protect(()=>{state.show=!state.show;updateText();styleRows();schedule()}));
+$('recenter').addEventListener('click',()=>{setCursor(state.anchor);schedule()});
+for(const id of ['cap','mode','radius','field'])$(id).addEventListener('change',protect(()=>rebuild()));
+for(const id of ['time','shared','gm'])$(id).addEventListener('change',schedule);
+$('volume').addEventListener('change',()=>{state.volume=state.volumes[$('volume').value];updateText();schedule()});
+$('person').addEventListener('change',configurePerson);
+$('episode').addEventListener('change',loadEvent);
+$('help').addEventListener('click',()=>$('about').showModal());
+$('close').addEventListener('click',e=>{e.preventDefault();$('about').close()});
+window.addEventListener('resize',schedule);
+if(window.ResizeObserver)new ResizeObserver(()=>{if(state.ready)schedule()}).observe($('desk'));
+$('person').replaceChildren(...bank.map(s=>option(s.id,s.id)));
+$('person').value='P12';text('version',small?'公开数据 · 三例演示':'公开数据 · 15 人 138 段');
+configurePerson();
+})();
+</script>
+<div id="nrback"><a href="../#tools">返回平台</a><a href="../sources/#penn">数据许可</a></div></body>
+</html>

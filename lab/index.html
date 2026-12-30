@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer"><meta name="theme-color" content="#101833">
+<title>联合复阅实验室 · NeuroRad</title>
+<link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="lab.css">
+<script defer src="../core.js"></script><script defer src="../volume.js"></script><script defer src="lab.js"></script>
+</head><body>
+<a href="#main" class="skip">跳到复阅窗</a>
+<header class="bar"><div class="in"><a href="../" class="logo"><img src="../mark.svg" alt="" width="30" height="30">NeuroRad</a><h1>联合复阅实验室</h1>
+<nav class="right"><a href="../#tools">全部工具</a><a href="../evidence/">研究结果</a><a href="../sources/">数据来源</a></nav></div></header>
+<main id="main">
+<section class="tools row" aria-label="病例和复阅设置">
+<label>记录 <select id="episode" aria-label="切换事件"></select></label>
+<button data-open="upload">本地导入</button><button data-open="help">操作说明</button>
+<div class="right row">
+<label>复阅触点数 <input type="number" value="9" min="1" max="84" id="budget"></label>
+<label><input type="checkbox" id="blind">仅看波形</label>
+<button id="save1">锁定初读</button><button id="reveal" class="primary">查看参照</button>
+</div>
+</section>
+<section id="pending" class="paper pad" role="status" aria-live="polite">
+<div class="row"><strong id="stage">准备公开示教数据</strong><progress id="progress"></progress><button id="retry" hidden>重试</button></div>
+<p class="hint" id="report">病例按需下载。MRI、波形、计算和个人记录均在此浏览器内处理。</p>
+</section>
+<div id="viewer" hidden>
+<p id="sideFlag" class="note" hidden>U01 的原始资料存在侧别疑点。本例仅用于复核信号排序，不能据此判断发作侧别。位置按原始记录展示。</p>
+<div class="desk">
+<section class="paper imgbox" id="images">
+<div class="head"><h2>术前 T1</h2><span class="mono hint" id="position"></span>
+<label class="right small"><input type="checkbox" id="elec" checked>邻层触点</label>
+<label class="small"><input type="checkbox" id="cross" checked>十字线</label>
+<button id="focus">回到触点</button><button id="reset">复位</button></div>
+<div class="trio">
+<figure><canvas id="m0" tabindex="0" aria-label="轴位 MRI"></canvas><figcaption><span>轴位</span><input type="range" aria-label="轴位层面" id="s0"><output id="v0"></output></figcaption></figure>
+<figure><canvas id="m1" tabindex="0" aria-label="冠状位 MRI"></canvas><figcaption><span>冠状位</span><input type="range" aria-label="冠状位层面" id="s1"><output id="v1"></output></figcaption></figure>
+<figure><canvas id="m2" tabindex="0" aria-label="矢状位 MRI"></canvas><figcaption><span>矢状位</span><input type="range" aria-label="矢状位层面" id="s2"><output id="v2"></output></figcaption></figure>
+</div>
+<div class="imgbar row">
+<label>缩放 <input id="zoom" type="range" min="1" max="5" value="1.17" step=".01"><output id="zval"></output></label>
+<label>窗宽 <input id="ww" type="range" min="10" max="600" value="244"></label>
+<label>窗位 <input id="wl" type="range" min="-60" max="320" value="117"></label>
+<span id="level" class="mono"></span>
+<button id="markPoint" class="right">记录位置</button>
+</div>
+</section>
+<section class="paper waves">
+<div class="head">
+<h2 id="eegTitle">颅内脑电</h2><span class="hint mono" id="hz"></span>
+<button id="earlier" aria-label="前移半窗">−</button>
+<select id="span" aria-label="显示时长"><option value="2">2 秒</option><option value="5">5 秒</option><option value="8" selected>8 秒</option><option value="15">15 秒</option><option value="40">40 秒</option></select>
+<button id="later" aria-label="后移半窗">+</button>
+<button id="zero">回到起始</button>
+<label class="right">增益 <select id="gain"><option value="auto">自动</option><option>100</option><option>250</option><option>500</option><option>1000</option><option>2000</option><option>5000</option></select></label>
+<label>通道 <select id="rows"><option>6</option><option selected>10</option><option>16</option><option>24</option><option value="all">全部</option></select></label>
+</div>
+<div class="wave-clip"><canvas id="wave" tabindex="0" aria-label="当前脑电，点击选择通道，双击加标记"></canvas></div>
+<div class="timebar row"><span id="tleft">−30 s</span><input id="pan" type="range" step=".01" aria-label="起始时间"><span id="tright">+10 s</span><button id="pgPrev">上一组</button><output id="page"></output><button id="pgNext">下一组</button></div>
+<div class="legend row"><span><i></i>当前触点</span><span><i></i>已选触点</span><span><i></i>起始时刻</span><span><i></i>分析窗</span><span id="amp" class="right"></span></div>
+</section>
+<aside class="paper side">
+<div class="head"><h2>触点顺序</h2><button class="right" id="add">加入复阅</button></div>
+<div class="padded">
+<select id="method" aria-label="排序依据"></select>
+<p class="hint" id="why"></p>
+<div class="row"><label for="contact">跳至</label><select id="contact"></select><button class="right" id="only">只看已选</button></div>
+<div class="row"><span id="detail"></span></div>
+</div>
+<div class="contacts" id="contactRows" aria-label="通道列表"></div>
+<div class="padded draft">
+<div class="row"><strong id="nsel">已选 0</strong><button id="clear" class="right">清空</button></div>
+<div id="chips"></div>
+<label id="readerText">复阅记录<textarea id="notes" rows="2" maxlength="500" placeholder="仅记录观察结果，不填身份信息"></textarea></label>
+<div class="row"><button id="export" class="primary">导出记录</button><button id="csv">导出顺序</button><button id="resume">恢复</button><input id="file" hidden type="file" accept=".json"></div>
+</div>
+</aside>
+</div>
+<div class="row quality" role="status"><span id="dist"></span><span id="saveState" class="right"></span></div>
+<section class="paper" id="compare" hidden><div class="head"><h2>对应标注与触点覆盖</h2><span class="hint" id="refText"></span><button id="hide" class="right">收起参照</button></div>
+<div class="pad"><div id="result"></div><div id="points" class="row"></div><div class="compares" id="scores"></div><p class="hint" id="compNote"></p></div></section>
+<section class="paper" id="mix">
+<div class="head"><h2>混合专家权重实验</h2><span class="hint">改变权重，查看哪几道进入或退出同样长度的列表</span><button data-open="how" class="right">计算原理</button></div>
+<div class="mixbody">
+<div class="sliders"><div class="switch"><button data-val="Gate2">双专家</button><button data-val="Gate3">三专家</button><button data-val="Off3">屏蔽解剖</button></div>
+<label>线长<input id="w0" type="range" min="0" max="1000" value="350"><output id="o0"></output></label>
+<label>高频<input id="w1" type="range" min="0" max="1000" value="350"><output id="o1"></output></label>
+<label>解剖<input id="w2" type="range" min="0" max="1000" value="300"><output id="o2"></output></label>
+<div class="row"><button id="apply" class="primary">按此顺序复阅</button><button id="mixReset">恢复权重</button></div></div>
+<div class="changes"><h3 id="changeTitle"></h3><div id="changeTags"></div><p id="mixResult" class="hint"></p><p class="hint">本次手动调整只改变此事件的显示顺序，不进入队列统计。</p></div>
+</div></section>
+<section id="observations" class="paper pad"><div class="row"><h2>位置记录</h2><span class="hint">以 RAS 毫米坐标保存，可回到切面复查</span></div><div id="pinlist"></div></section>
+</div>
+</main>
+<footer class="foot"><span>NeuroRad · 研究与教学用途。触点排名不能用作病灶定位、诊断或治疗建议。</span><a href="../sources/#utrecht">UMC Utrecht RESPect · CC0 · 数据与处理说明</a></footer>
+<dialog id="help"><h2>联合复阅的步骤</h2><ol><li>选事件和复阅道数。默认以记录编号排列，开启“仅看波形”可在无影像及模型排序的条件下初读。页面知道发作时间，属于离线复阅。</li><li>点击波形选择触点，双击或按空格加入列表。上下键切换触点，左右键移动时间窗。纵向标尺以微伏为单位。</li><li>“锁定初读”保留当时选择和耗时。接着开启 MRI，点击影像、滚轮切层或右键拖动调窗。放大中心是十字线位置。邻层触点在当前层前后约 1.5 个体素范围内显示。</li><li>查看参照后，可比较入选触点与标注的交集。切换回盲读不能消除已看过标注的记忆。练习记录不得充当正式盲法研究。</li><li>JSON 支持恢复本例，CSV 保存当前顺序。不同记录在当前页面分开保留，刷新前请导出。</li></ol><p>公开示教波形已做共中位参考、50 Hz 陷波和 1–100 Hz 零相位带通。示教 T1 仅保留脑内组织，坐标来自同例原始仿射。本站不包含真实患者姓名。</p><div class="bottom"><button data-close class="primary">开始</button></div></dialog>
+<dialog id="how"><h2>每次发作共用一组权重</h2><p>线长和 30–90 Hz 频带幅度分别取相对基线的变化，在本次发作内转为 −1 至 1 的秩分。解剖专家用训练中心的岭模型给有分区指标的触点赋分，缺失项记作中性分。分支权重来自冻结的 softmax 门控。</p><p>双专家仅使用两个脑电分支。屏蔽解剖沿用三专家对两个脑电分支的权重比例。选择三专家可核对预先算好的完整结果。手动拖动滑块会归一化各项。</p><p>所有演示均为事后分析。算法已使用当前事件信号和标注起始时间。独立医院之间的结果方向随对照方法变化，加入解剖分区没有显示稳定的获益。</p><div class="bottom"><a href="../evidence/#moe" class="btn">查看队列结果</a><button class="primary" data-close>关闭</button></div></dialog>
+<dialog id="upload"><h2>读取本地配对数据</h2>
+<p>仅在本机内存中读取自己有权处理的去标识文件。请选择同一受试者、同一坐标系的 T1 和触点。已有时间零点用于对齐，模型预训练分数不套用于外部文件。</p>
+<label>三维 T1，NIfTI-1，.nii 或 .nii.gz<br><input id="localT1" type="file" accept=".nii,.gz"></label>
+<label>触点 CSV 或 TSV，表头为 name,x,y,z，可选 onset,soz<br><input id="localXYZ" type="file" accept=".csv,.tsv,.txt"></label>
+<label>脑电 CSV 或 TSV，首列 time 为秒，其他列同触点名，幅度为 μV<br><input id="localEEG" type="file" accept=".csv,.tsv,.txt"></label>
+<p class="hint">坐标为扫描仪 RAS 毫米。脑电需等间隔采样，覆盖 −30 至 +10 秒，频率 50–5000 Hz，每列为已预处理的单通道。最多 256 道，100 MB 文本。<button id="template">下载格式样例</button></p>
+<p id="localStatus" aria-live="polite"></p><div class="bottom"><button data-close>返回</button><button id="loadLocal" class="primary">本地读取</button></div>
+</dialog>
+</body></html>

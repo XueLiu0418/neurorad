@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; connect-src 'self'; base-uri 'none'; form-action 'none'"><meta name="theme-color" content="#101833"><title>头皮脑电定位核查 · NeuroRad</title><link rel="icon" href="../mark.svg"><link rel="stylesheet" href="../base.css"><link rel="stylesheet" href="../clinical.css"><script defer src="../core.js"></script><script defer src="../volume.js"></script><script defer src="app.js"></script></head><body><header class="bar"><div class="in"><a href="../" class="logo"><img src="../mark.svg" width="30" alt="">NeuroRad</a><h1>头皮脑电定位核查</h1><nav class="right"><a href="../#tools">全部工具</a><a href="../evidence/">结果与方法</a><a href="../atlas/">研究图谱</a><a href="../sources/">数据来源</a></nav></div></header><main>
+<section class="row top">
+<label>实验记录 <select id="rec"></select></label>
+<button id="previous">上一条</button><button id="next">下一条</button><select id="method" aria-label="估计方法"></select>
+<div class="switch"><button data-val="0">全部</button><button data-val="1">奇数</button><button data-val="2">偶数</button></div>
+<button id="hide" class="right">隐藏中点</button><button data-open="guide">说明</button><button id="save" class="primary">导出记录</button></section>
+<div id="status" class="paper pad" role="status"><h2>正在载入影像与平均电位</h2><p id="report">已知实验源定位核查，共 61 条记录。</p><button id="retry" hidden>重试</button></div>
+<div id="desk" hidden>
+<section class="row actions deskhead"><span class="dist" id="error"></span><span id="split"></span>
+<span class="right" id="jump"><button data-example="0">最小</button> <button data-example="1">居中</button> <button data-example="2">最大</button></span>
+<button id="ref">到中点</button><button id="peak">到估计峰</button><label>缩放 <input id="zoom" type="range" min="1" max="4" step=".05" value="1.25"></label><label>亮度 <input type="range" min=".45" max="3" step=".01" value="1" id="gain"></label><button id="reset">复位</button></section>
+<div class="paper quad"><figure><canvas id="m0" aria-label="轴位" tabindex="0"></canvas><figcaption>轴位 <input id="s0" type="range" aria-label="轴位切层"><output id="l0"></output></figcaption></figure>
+<figure><canvas id="m1" tabindex="0" aria-label="冠状位"></canvas><figcaption>冠状位 <input id="s1" type="range" aria-label="冠状位切层"><output id="l1"></output></figcaption></figure>
+<figure><canvas id="m2" tabindex="0" aria-label="矢状位"></canvas><figcaption>矢状位 <input id="s2" type="range" aria-label="矢状位切层"><output id="l2"></output></figcaption></figure>
+<figure><canvas id="oblique" aria-label="中点至估计峰斜切面"></canvas><div id="silent" hidden class="silent">中点已隐藏。可先检查候选和电位分布。</div><figcaption id="otext">斜切面</figcaption></figure></div>
+<div class="tri">
+<section class="paper signal"><div class="head"><h2>平均参考波形</h2><span id="channels" class="hint"></span><button id="power" class="right">场功率峰</button></div><canvas id="wave" tabindex="0" aria-label="平均电位时间序列"></canvas><div class="mini row"><button id="prior">−</button><input style="flex:1" id="time" type="range" min="0" max="32" value="16" aria-label="时刻"><button id="later">+</button><span id="timeValue" class="mono"></span></div></section>
+<section class="paper signal"><div class="head"><h2>头皮电位</h2><span class="hint">鼻朝上</span></div><canvas id="topo" aria-label="头皮电位分布"></canvas><p class="mini mono" id="scale"></p></section>
+<section class="paper pad matrix"><h2>候选峰</h2><div class="vertical" id="candidates"></div><p id="where" class="mono"></p><p id="reference" class="keyref"></p><p class="hint" id="summary"></p></section>
+</div>
+</div>
+<aside class="paper pad after"><strong>已知源实验的误差核查</strong><p class="hint">橙色十字是所选估计峰，蓝色点是实验接触对中点，蓝圈是 10 mm 球与当前层面的交线。奇偶间距反映重复性。由脉冲诱发的平均电位与自发癫痫放电不同，不能用于指导刺激或手术。</p></aside>
+</main>
+<dialog id="guide"><h2>如何核查</h2><p>7 名受试者的 61 条去标识记录使用预先保存的定位结果和平均参考波形。示例按钮按全导联偶极首峰到中点的距离选择。试验分为全部、奇数和偶数组。改变方法或分组后，峰位更新。</p><p>三个切面联动，滚轮切层，Ctrl 加滚轮调节亮度，右键切换缩放。第四窗是通过中点与所选峰的斜切面，按原始 1 mm 显示体三线性插值。横轴指向所选峰，纵轴取头侧投影，近乎平行时改用前侧投影。误差按原生表面坐标计算。</p>
+<p>点选平均波形或按上下键，每格 0.125 ms，回车返回场功率峰。通过投影平面最近 12 个传感器，按距离平方倒数插值头皮电位。游标只改变显示时刻，不会重新拟合定位模型。</p><p>按空格隐藏中点及相关指标后可进行教学自测。此状态下的导出文件不含参考中点、接触对和误差。Esc 复位。实验的 10 mm 仅为示教阈值。</p><div class="bottom"><button data-close class="primary">返回核查</button></div></dialog>
+<footer class="foot"><span>NeuroRad　仅供科研与教学，请勿用于个体诊疗。</span><a href="../sources/#localize">Mikulan 等 · CC BY-NC-SA 4.0 · 来源与改编说明</a></footer></body></html>

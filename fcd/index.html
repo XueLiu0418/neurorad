@@ -1,0 +1,77 @@
+<!doctype html><html lang="zh-CN"><head><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; script-src 'self' 'unsafe-inline'; connect-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'"><link rel="icon" href="../mark.svg"><meta charset="utf-8"><title>NeuroRad · 癫痫 MRI 阅片室</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+:root{color-scheme:dark;--ink:#f0f4ff;--mut:#b4bfd9;--a:#9dabff;--bg:#0d1224;--box:#161e35;--rule:#2e3956;--gold:#ffbf67}
+*{box-sizing:border-box}body{background:var(--bg);color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei UI",sans-serif;font-variant-numeric:tabular-nums;margin:0}
+header,main,footer{width:min(96%,1460px);margin:auto}header,.row,nav,.switch,.controls,.tools,.picks{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header,.row,footer{justify-content:space-between}
+header{border-bottom:1px solid var(--rule);min-height:70px}.brand{font:bold 23px 'Segoe UI',sans-serif;display:flex;gap:10px;align-items:center;letter-spacing:-.6px}.brand svg{width:32px}
+button,select,textarea{font:inherit;color:var(--ink);background:#202a46;border:1px solid #42506a;border-radius:5px;padding:7px 13px;cursor:pointer}button:hover,select:focus,textarea:focus,button:focus-visible{border-color:var(--a)}button:disabled{opacity:.38;cursor:default}button:focus-visible,select:focus-visible{outline:2px solid var(--a)}button.hot,.active{background:var(--a);color:#101535;font-weight:600;border-color:transparent}nav button{background:none;border:none;border-radius:0;border-bottom:3px solid transparent;padding:20px 8px;color:var(--mut)}nav .current{color:var(--a);border-bottom-color:var(--a)}
+h1,h2,h3,p{margin:0}h1{font-size:25px}h2{font-size:18px;font-weight:600}h3{font-size:15px}small,.sub,footer,.label{font-size:13px;color:var(--mut)}a{color:var(--a);text-underline-offset:4px}.top{padding:21px 0 17px}.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(295px,340px);gap:14px}
+.viewer,aside,.sheet{background:var(--box);border:1px solid var(--rule);border-radius:9px;overflow:hidden}.viewer{display:flex;flex-direction:column}.images{background:#000;display:grid;grid-template-columns:1fr 1fr;flex:1;user-select:none}.im{position:relative;overflow:hidden;min-height:370px;height:clamp(405px,54vh,710px);cursor:crosshair;touch-action:manipulation}.im+.im{border-left:1px solid #282d3f}
+.im img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0;pointer-events:none}.im span{position:absolute;z-index:3;font-size:13px;color:#c6cce3;text-shadow:0 1px 3px #000}.im .seq{top:10px;left:14px;color:var(--a);font-size:16px;font-weight:600}.left{left:10px;top:49%}.right{right:10px;top:49%}.slice{left:13px;bottom:9px}.mark{width:20px;height:20px;border:2px solid #7ca3ff;border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 2px #000}
+.picks{gap:5px}.picks button{border-radius:4px;padding:6px 12px;position:relative}.picks .done:after{content:"";position:absolute;bottom:1px;left:35%;width:30%;height:2px;background:#e6a954}
+.controls{padding:12px 15px;gap:10px;border-top:1px solid var(--rule)}.controls button{padding:6px 13px}.controls output{font-family:Consolas,monospace;min-width:77px;text-align:center}input{accent-color:var(--a);vertical-align:middle;cursor:pointer}#range{min-width:80px;flex:1}.tools{padding:10px 16px 14px;gap:17px;font-size:13px;color:var(--mut)}.tools input{width:88px}.tools button{padding:4px 9px}
+aside{padding:19px;display:flex;flex-direction:column;gap:14px}.field{display:flex;flex-direction:column;gap:6px}select,textarea{width:100%;padding:8px 10px;min-width:0}textarea{cursor:text;resize:vertical;min-height:66px}.field label{font-size:13px;color:#cacfe2}.line{height:1px;background:var(--rule)}.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.badge{color:var(--a);font-size:13px}.tip{background:#1c284d;color:#d3dcff;padding:12px;border-left:3px solid #8496ff;font-size:13px}.tip b{color:var(--a)}.tip.gold{background:#33291d;border-color:var(--gold);color:#ffdbad}.gold b,.gold{color:var(--gold)}.full{width:100%}.answers{font-size:14px;display:grid;grid-template-columns:110px 1fr;row-gap:8px}.answers span{color:var(--mut)}.footnote{margin-top:14px}.sheet{padding:22px 28px;line-height:1.85;margin-bottom:16px}table{border-collapse:collapse;width:100%}td,th{text-align:right;padding:13px 9px;border-bottom:1px solid var(--rule)}tr>*:first-child{text-align:left}th{font-size:13px;color:var(--mut);font-weight:400}.sheet p{margin:10px 0;color:#ced3e5}.sheet h2{color:var(--a)}.sheet .row{align-items:baseline}.sheet ul{margin-bottom:0;padding-left:19px}.sheet li{margin:8px 0}footer{display:flex;gap:16px;margin:18px auto 22px;padding-top:12px;border-top:1px solid var(--rule);flex-wrap:wrap}#message{font-size:13px;color:var(--gold)}[hidden]{display:none!important}.scroll{overflow:auto}
+@media(max-width:1050px){.grid{grid-template-columns:1fr}.im{height:50vw}.switch{gap:6px}aside{gap:12px}.picks button{padding:5px 9px}nav button{padding:15px 5px}}
+@media(max-width:680px){body{font-size:14px}.brand{font-size:20px}header{padding:12px 0}.brand svg{width:26px}nav{width:100%;order:3;gap:14px}nav button{padding:6px 0}.im{height:61vw;min-height:220px}.im .seq{font-size:12px;top:3px;left:6px}.im .slice{bottom:0;font-size:11px}.top{padding:14px 0}h1{font-size:20px}.controls{padding:9px 7px;gap:6px}.controls button{padding:5px 8px}.tools{gap:8px;padding:8px}.tools input{width:61px}.sheet{padding:16px}.picks button{padding:5px 8px}.sheet td,.sheet th{white-space:nowrap}.left{left:3px}.right{right:3px}.im span{font-size:11px}}
+
+body{font-family:'Segoe UI Variable Text','Segoe UI','Microsoft YaHei UI','Microsoft YaHei',sans-serif;font-variant-numeric:tabular-nums;-webkit-font-smoothing:antialiased}
+button,input,select,textarea{accent-color:#8395ff;font-variant-numeric:tabular-nums}
+button,select{transition:color .14s,background-color .14s,border-color .14s,box-shadow .14s}
+button:focus-visible,select:focus-visible,textarea:focus-visible,input:focus-visible{outline:3px solid #8297ff;outline-offset:2px}
+button:disabled{filter:saturate(.6)}button:not(:disabled):active{transform:translateY(1px)}
+header{background:#10182f;color:#f8f9ff;border-color:#2b3856;box-shadow:0 1px 3px #0509181a}
+.brand{color:#f6f8ff;font-family:'Segoe UI Variable Display','Segoe UI',sans-serif;font-weight:650;letter-spacing:-.65px;gap:10px}
+.brand .nrmark,.word .nrmark{flex-shrink:0;width:34px;height:34px;stroke:none}
+h1,h2,h3{text-wrap:balance}h1{letter-spacing:-.025em}
+table{font-variant-numeric:tabular-nums}
+.ico{width:16px;height:16px;vertical-align:-3px;margin-right:6px}
+@media(max-width:750px){.brand .nrmark,.word .nrmark{width:28px;height:28px}.ico{display:none}}
+@media(prefers-reduced-motion:reduce){button,select{transition:none}}
+
+header .switch button{background:#4057d3;border-color:#6074ea;color:white}
+nav{gap:10px}nav button{border:1px solid transparent;border-radius:8px;font-weight:500;font-size:14px;padding:8px 13px}
+nav button.current{color:#e2e8ff;border:1px solid #485da1;background:#263560}
+nav button:hover{background:#232e4c;color:#e1e6ff}
+button.hot,.picks button.active,button.active{background:#4256d1;color:white;border-color:#6277ea;box-shadow:0 2px 7px #05081930}
+button.hot:hover,.picks button.active:hover,header .switch button:hover{background:#3349c2;color:white}
+button,select,textarea{border-radius:7px}textarea{padding:11px;line-height:1.6}
+.viewer,aside,.sheet{border-radius:13px;box-shadow:0 5px 18px #04091130}.viewer .images{background:#03040b}
+.controls,.tools{background:#141d34}.controls{border-top:1px solid #2a3855}
+.tip{border-radius:0 8px 8px 0}.top .sub{font-size:13px;margin-top:3px}aside .row .badge{font-size:13px}
+@media(min-width:950px){header{min-height:70px}.picks{gap:6px}.grid{gap:16px}.picks button{min-height:35px}}
+@media(max-width:1050px){nav{gap:4px}nav button{padding:7px 8px;font-size:13px}}
+@media(max-width:750px){nav{padding:7px 0;gap:7px}nav button{font-size:12px;padding:5px 6px}}
+
+</style><style>#nrback{position:fixed!important;bottom:10px!important;right:11px!important;z-index:3450!important;height:29px!important;display:flex!important;align-items:center;gap:11px;background:#182345f0!important;padding:0 10px!important;border:1px solid #65759a!important;border-radius:6px!important;box-shadow:0 2px 8px #0e143333!important;transform:none!important}#nrback a{font:12px/1.2 "Segoe UI","Microsoft YaHei",sans-serif!important;text-decoration:none!important;color:white!important}#nrback a:hover{text-decoration:underline!important}#nrload{z-index:5000;position:fixed;inset:0;background:#101833;display:grid;place-content:center;color:#f3f5ff;font:15px/1.8 "Segoe UI","Microsoft YaHei",sans-serif;text-align:center;padding:20px}#nrload b{font-size:20px;letter-spacing:-.5px}#nrload a{color:#c7d3ff;font-size:14px}#nrload span{font-size:13px;color:#b0c0ef} @media print{#nrback{display:none!important}}</style></head>
+<body>
+<header><div class="brand"><svg class="nrmark" viewBox="0 0 40 40" fill="none" aria-hidden="true"><rect x="1" y="1" width="38" height="38" rx="11" fill="#4657E8"/><path d="M8 14V9h6m12 0h6v5M8 26v5h6m12 0h6v-5" stroke="#b9cdff" stroke-width="1.8" stroke-linecap="round"/><path d="M5.5 20h6.6l2.8-6.2 4.4 13.5 4-16.7 3.4 12.5 2-3.1h5.8" stroke="white" stroke-width="2.15" stroke-linecap="round" stroke-linejoin="round"/></svg>NeuroRad</div>
+<nav><button class="current" id="tab0" onclick="tab(0)">影像阅片</button><button id="tab1" onclick="tab(1)">队列分析</button><button id="tab2" onclick="tab(2)">脑电与复阅设计</button></nav><div class="switch"><span class="badge" id="count"></span><button onclick="download()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></svg>导出阅片记录</button></div></header>
+<main>
+<section id="page0">
+<div class="row top"><div><h1>癫痫术前 MRI 阅片室</h1><div class="sub">波恩 FCD 研究 · 轴位联动 · 屏幕左侧为受试者右侧</div></div><div id="cases" class="picks"></div></div>
+<div class="grid"><div class="viewer">
+<div class="images" id="images"></div>
+<div class="controls"><button aria-label="上一层" onclick="move(-1)">−</button><input aria-label="轴位层面" type="range" id="range" step="1" min="1" max="256" oninput="slice(+this.value-1)"><button aria-label="下一层" onclick="move(1)">＋</button><output id="pos"></output></div>
+<div class="tools"><label>亮度 <input id="light" type="range" min="50" max="200" value="105" oninput="adjust()"></label><label>对比度 <input id="con" type="range" min="50" max="190" value="110" oninput="adjust()"></label><button onclick="resetDisplay()">复位显示</button><button id="gotoPin" onclick="showPin()">定位我的标记</button><button id="clear" onclick="clearPin()">清除标记</button></div>
+</div><aside id="side"></aside></div>
+<div class="sub footnote">鼠标滚轮或键盘 ↑ ↓ 可逐层翻阅。点击任一影像可放置同一枚蓝色标记。灰度经过压缩，非诊断级图像。刷新会清空本次记录，请及时导出。</div></section>
+<section id="page1" hidden><div class="top"><h1>术前 MRI 判断与侵入性脑电检查</h1><p class="sub">按病灶队列的 85 人分层。健康对照的检查字段缺失，未作为阴性记录。</p></div>
+<div class="sheet"><div class="row"><h2>85 份人工标注的病灶体积</h2><span class="sub">以体素数乘空间体积，单位 mL</span></div>
+<div class="scroll"><table><thead><tr><th>原始术前判断</th><th>人数</th><th>病灶中位体积</th><th>做过侵入性 EEG</th><th>手术人数</th></tr></thead><tbody>
+<tr><td>提示 II 型 FCD</td><td>78</td><td>2.32</td><td>32 / 78</td><td>44</td></tr>
+<tr><td>未见病理改变</td><td>5</td><td>1.21</td><td>4 / 5</td><td>4</td></tr>
+<tr><td>其他改变，未提示 FCD</td><td>2</td><td>3.56</td><td>1 / 2</td><td>2</td></tr>
+<tr><td>全部患者</td><td>85</td><td>2.28</td><td>37 / 85</td><td>50</td></tr>
+</tbody></table></div>
+<p>全组标注体积的四分位范围为 1.22 至 3.97 mL。50 名手术患者有病理分型，其中 IIa 型 16 人、IIb 型 34 人。45 人有术后 12 个月 Engel 分级。</p>
+<div class="tip gold">5 名原报告未见病理改变的患者中，4 人接受过侵入性脑电检查。样本很小，且检查由临床选择。不能从中估计漏诊率，也不能推断脑电提高了检出率。</div></div>
+<div class="sheet"><h2>阅片样例如何选取</h2><p>从研究方规定的训练集选取 8 人，包含 6 名患者和 2 名对照。病例中有 4 例原报告提示 FCD，1 例未见病理改变，1 例报告其他结构改变。均为 T1 加权和 FLAIR 序列，按人配准。阅片页面隐藏公开编号和参考标注，锁定初读后再显示。</p><p>人工标注由研究者结合多种资料确定，不能视为逐体素病理金标准。研究界面只提供示教，无法防止查看源码或重启页面解盲。</p></div></section>
+<section id="page2" hidden><div class="top"><h1>脑电定位提示能帮助影像科复阅吗？</h1><p class="sub">这是下一阶段需要检验的研究假设。当前 FCD 数据不含个体脑电定位。</p></div>
+<div class="sheet"><h2>区分三种信息来源</h2><ul><li>本页的神经影像来自 <a href="https://doi.org/10.1038/s41597-023-02386-7" target="_blank" rel="noopener">波恩 FCD 研究</a>。病例中的脑电字段只记录是否实施侵入性检查，不能当成侧别或病灶。</li>
+<li><a href="../bridge/" target="_blank" rel="noopener">打开同人 MRI 与 EEG 演示</a>可查看另一批人的实测信号和个体内对齐。其编号与 FCD 病例无关，不能合并用于病灶定位。</li>
+<li><a href="https://doi.org/10.1038/s41597-025-05740-z" target="_blank" rel="noopener">日内瓦癫痫队列</a>报告了 44 例术前 MRI、平均癫痫样放电、术后 MRI 与随访。需经 <a href="https://doi.org/10.25493/B3B8-XPM" target="_blank" rel="noopener">EBRAINS</a> 注册并接受条款后获取，本原型未使用该数据。</li></ul></div>
+<div class="sheet"><h2>拟议的多阅片者研究</h2><p>先独立阅片并锁定发现，再随机分配“仅再次阅片”或“同人 EEG 定位信息辅助复阅”。参考病灶及术后资料只用于最终核查。两组均获得相同阅片时间，并记录改变判断的原因。</p><p>以病例级正确定位率的变化为主要指标，同时观察阴性病例假阳性、阅片时间和医生间一致性。按患者和阅片者处理重复测量。提供不一致和非定位性脑电，避免只展示与病灶吻合的线索。</p>
+<div class="tip">目前只完成影像阅片、参考标注对照和路径描述。未实施脑电引导的患者阅片试验。术后切除区、放电源和影像异常区需要分别定义。</div></div></section>
+</main><footer><span>仅限放射影像科研与教学 · 不用于诊断、介入或手术决策</span><a href="https://doi.org/10.18112/openneuro.ds004199.v1.0.6" target="_blank" rel="noopener">OpenNeuro ds004199 · CC0</a></footer>
+<script defer src="index.js"></script><div id="nrback"><a href="../#tools">返回平台</a><a href="../sources/#bonn">数据许可</a></div><div id="nrload" role="status"><b>NeuroRad</b><p>载入示教资料</p><span id="nrstage">在本机解压并校验</span><a href="../#tools">返回工具目录</a></div></body></html>
