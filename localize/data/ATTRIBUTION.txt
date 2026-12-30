@@ -1,0 +1,3 @@
+Mikulan E et al. Localize-MI, https://doi.org/10.12751/g-node.1cc1ae
+CC BY-NC-SA 4.0 https://creativecommons.org/licenses/by-nc-sa/4.0/ 
+These processed averages, intracranially masked volumes, coordinates, ranks, evaluation figures and derivatives are made available under the same licence. See ../../sources/ for changes, attribution and study limitations. No endorsement by the original authors.
