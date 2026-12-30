@@ -48,7 +48,7 @@ function go(i,l=lang,push=true){
  el('legend').textContent=x.captions[lang]
  el('legendtitle').textContent=lang?'Figure legend':'图注'
  el('dims').textContent=(lang?'Original size  ':'原图尺寸　')+x.w+' × '+x.h+' mm　·　R 4.5.3　·　PNG 320 ppi'
- const src=x.sec===3?['Cao & Sinha · Zenodo','functional']:x.sec>=4?['HUP · CHOP · UMC Utrecht','onset']:['FigS2','FigS3','Fig6'].includes(x.code)?['Public iEEG reference studies','other']:['FigS5','FigS6'].includes(x.code)?['Penn · 3 T & 7 T','penn']:['Route1','Fig4','Fig5','FigS4'].includes(x.code)?['Penn · UMC Utrecht','penn']:['UMC Utrecht · RESPect','utrecht']
+ const src=x.sec===3?['Cao & Sinha · Zenodo','functional']:x.sec>=4?['HUP · CHOP · UMC Utrecht','onset']:['FigS2','FigS3','Fig6'].includes(x.code)?['Public iEEG reference studies','other']:['FigS5','FigS6'].includes(x.code)?['Penn · 3 T & 7 T','penn']:['Route1','Fig1','Fig4','Fig5','FigS4'].includes(x.code)?['Penn · UMC Utrecht','penn']:['UMC Utrecht · RESPect','utrecht']
  el('credit').textContent=src[0]
  el('sources').href='../sources/#'+src[1]
  el('detail').href='../evidence/'+(x.sec===3||x.sec===1||x.sec===2?'#other':x.code==='M7'||x.code==='Route2'||x.code==='MS3'?'#moe':'#design')
