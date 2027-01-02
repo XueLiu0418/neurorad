@@ -2,7 +2,7 @@
 <header class="lead"><span>颅内脑电复阅　/　多中心回顾性研究</span>
 <h2>只看九道，能看到多少起始触点？</h2>
 <p>把同一段发作交给不同方法排序，用相同数量的波形对照专家标注。改变复阅道数或切换参照，查看结果何时改变。</p>
-<nav><a href="#compare">比较排序</a><a href="#design">跨院验证</a><a href="#moe">混合专家</a><a href="#other">影像研究</a><a href="#downloads">汇总数据</a></nav></header>
+<nav><a href="#compare">比较排序</a><a href="#design">跨院验证</a><a href="#moe">混合专家</a><a href="#offset">限制换道</a><a href="#other">影像研究</a><a href="#downloads">汇总数据</a></nav></header>
 <section id="compare"><div class="row"><h3>配对比较</h3><button id="reset" class="right">恢复主分析</button><button id="export">导出当前结果</button></div>
 <div class="tabs" role="group" aria-label="选择队列"><button data-d="S" aria-pressed="true">美国 · 自发发作<small>22 人 / 43 次</small></button><button data-d="I" aria-pressed="false">美国 · 诱发发作<small>28 人 / 33 次</small></button><button data-d="U" aria-pressed="false">乌得勒支 · 跨队列<small>5 人 / 7 次</small></button></div>
 <div class="controls">
@@ -29,9 +29,14 @@
 <figure class="wide"><a href="../atlas/?fig=M7"><img loading="lazy" src="../atlas/zh/M7.png" alt="不同门控方案的患者配对变化、重拟合分布、解剖信息权重与可用性"></a><figcaption>逐人连线、重拟合分布与变化方向　<a href="../atlas/?fig=M7">放大及英文版 ↗</a></figcaption></figure>
 <details><summary>解剖分支在重拟合中何时停用？</summary><p>训练门控所需的解剖分数来自训练集内部逐人留出。当重抽样后某个训练来源仅剩一个不同身份，无法生成独立分数时，按预设回退规则关闭解剖分支。自发发作的 5,000 次重抽样中有 575 次发生回退。完整分布包含这些样本，汇总文件也给出限定至少两名不同训练患者的结果。</p></details>
 </section>
+<section id="offset"><h3>保留线长前八道，最后一道怎么选？</h3>
+<figure class="inset"><a href="../atlas/?fig=MS4"><img loading="lazy" src="../atlas/zh/MS4.png" alt="每名患者在三种排序下的覆盖率。下方逐次发作展开新增与丢失标注"></a>
+<figcaption><strong>43 次自发发作里的取舍</strong><p>线长排序覆盖 57.00% 的起始标注。允许解剖校正重排全部触点后为 16.51%。保留前八道、从原第 9 至 12 名里选择末道后为 56.30%，与线长相差 −0.70 个百分点，重拟合区间 −2.73 至 +0.57。</p>
+<p>全重排后新增 10 个标注，丢失 79 个。只换末道改变了 25 份清单，新增、丢失各 2 个。每次发作分别计数，同一触点可能重复出现。患者等权时，新增和丢失对均值的影响可以不同。</p><a href="../atlas/?fig=MS4">MS4　逐次查看得失 ↗</a></figcaption></figure>
+<details><summary>如何复算两种事后校正</summary><p>先用线长对触点排序，将秩缩放至 −1 和 1 之间。用参考类别分数减去线长秩分，在另一医院的自发发作中对差值拟合四个解剖指标和截距。权重与惩罚沿用主模型。在测试时保留线长系数为 1，加上拟合的校正量。两种方法只在可更换的位置上不同。设计这项分析时已经知道线长基线的表现。</p><p>在上方配对比较选“主要参照”所对应的起始标注和 9 道，将“解剖全重排”或“只换第九道”与“线长”对照。全序指标把未选中的触点按线长原顺序排在第九道之后。限制换道没有显示稳定获益，不能据此省略其余波形。</p><a href="../lab/">用同一段 MRI 和脑电逐道核对 ↗</a></details></section>
 <section id="other"><h3>其他影像问题</h3><div class="twocol"><div><h4>结构 MRI 能否提前选出要看的波形？</h4><p>宾大 15 人、138 次发作，四序列齐全者 7 人、41 次发作。几何、组织与 T1 特征用于预测留出发作中哪些触点的线长变化较大。该任务不查看被留出的波形，和上方利用当前发作重新排序的问题不同。</p><a href="../atlas/?fig=Fig5">查看等道数比较 ↗</a></div>
 <div><h4>静息态功能 MRI 与治疗区重合吗？</h4><p>35 人有配对分数，只有 12 人有治疗区标注。使用可评分触点时，融合相对脑电平均增加 7.92 个百分点，去除一名患者后为 −0.45 个百分点。该终点反映既往治疗选择，不能代替发作起始或术后疗效。</p><a href="../atlas/?fig=H2">查看逐人剔除 ↗</a></div></div></section>
 <section id="downloads"><h3>匿名汇总数据</h3><p>下载的 CSV 仅包含汇总数。比例均以 0–1 记录，差值乘 100 后为百分点。重抽样条件、中心与标注定义随文件列出。原始数据请按各项目许可向源站取得。</p>
-<div class="links"><a href="summary.csv" download>全部排序结果</a><a href="refit.csv" download>主模型重拟合</a><a href="signal_contrasts.csv" download>信号基准差值</a><a href="source_summary.csv" download>训练来源与人数</a><a href="component_order.csv" download>分量替换顺序</a><a href="vote_summary.csv" download>存档专家对照</a><a href="moe_differences.csv" download>混合专家差异</a><a href="moe_summary.csv" download>混合专家分组</a><a href="moe_budgets.csv" download>混合专家清单长度</a></div>
+<div class="links"><a href="summary.csv" download>全部排序结果</a><a href="refit.csv" download>主模型重拟合</a><a href="signal_contrasts.csv" download>信号基准差值</a><a href="source_summary.csv" download>训练来源与人数</a><a href="component_order.csv" download>分量替换顺序</a><a href="vote_summary.csv" download>存档专家对照</a><a href="moe_differences.csv" download>混合专家差异</a><a href="moe_summary.csv" download>混合专家分组</a><a href="anchor_summary.csv" download>线长校正重拟合</a><a href="moe_budgets.csv" download>混合专家清单长度</a></div>
 <div class="row"><a href="../sources/">数据出处与许可</a><a href="../atlas/?fig=Route1">研究路线图</a><a href="#top" class="right">返回顶部 ↑</a></div></section></main>
 <footer class="foot"><span>NeuroRad　仅供科研与教学，请勿用于个体诊疗。</span><a href="../#tools">返回工作台</a></footer></body></html>

@@ -1,6 +1,6 @@
 'use strict'
-const methods={ID:'原始编号',LL:'线长变化',HF:'高频变化',E:'脑电模型 E',A:'解剖模型 A',EA:'脑电与解剖 EA',Gate2:'双脑电专家',Gate3:'三专家',Off3:'屏蔽解剖',mix:'自定专家权重',own:'个人复阅'}
-const why={ID:'按文件原始次序显示。可逐道筛选并记录判断。',LL:'0–5 秒逐秒线长中位数相对于基线的对数变化。',HF:'30–90 Hz 带内均方根幅度相对于基线的对数变化。',E:'七项脑电特征的受试者等权岭模型。',EA:'E 加灰质、白质、内侧颞叶、颞叶四项分区指示量。',A:'只使用解剖分区指示量。位置缺失会导致并列。',Gate2:'两项颅内脑电秩分的加权平均。',Gate3:'两项脑电秩分和一个解剖分支的加权平均。',Off3:'保持三专家中两项脑电权重的比值，令解剖权重为零。',mix:'使用本页手动调整的权重，只用于演示。'}
+const methods={ID:'原始编号',LL:'线长变化',Offset:'线长 + 全重排',Limited:'线长 + 只换第九道',HF:'高频变化',E:'脑电模型 E',A:'解剖模型 A',EA:'脑电与解剖 EA',Gate2:'双脑电专家',Gate3:'三专家',Off3:'屏蔽解剖',mix:'自定专家权重',own:'个人复阅'}
+const why={ID:'按文件原始次序显示。可逐道筛选并记录判断。',LL:'0–5 秒逐秒线长中位数相对于基线的对数变化。',Offset:'固定线长秩分，加上由美国两院训练的解剖校正。全道重排，仅作事后探索。',Limited:'保留线长前八道，从第 9 至 12 名中选校正分最高的一道，其余按原序后移。无独立分值。',HF:'30–90 Hz 带内均方根幅度相对于基线的对数变化。',E:'七项脑电特征的受试者等权岭模型。',EA:'E 加灰质、白质、内侧颞叶、颞叶四项分区指示量。',A:'只使用解剖分区指示量。位置缺失会导致并列。',Gate2:'两项颅内脑电秩分的加权平均。',Gate3:'两项脑电秩分和一个解剖分支的加权平均。',Off3:'保持三专家中两项脑电权重的比值，令解剖权重为零。',mix:'使用本页手动调整的权重，只用于演示。'}
 const AX=['x','y','z']
 let events=[],D=null,vol=null,wave=null,work=null,slots=new Map(),loading=null,focus=[],ch=0,seq=[],page=0,full=[],markPage=false,method='ID',reveal=false,blind=false,weights=[],mode='Gate3',requested='U06-2',firstOpen=true,focusMoved=false,localData=null,zoom=1.17
 const budget=()=>clamp(Math.floor(+el('budget').value)||1,1,D.n)
@@ -15,7 +15,7 @@ function stash(){
  if(!D||!work)return
  work.text=el('notes').value;work.seconds+=Math.max(0,now()-work.began);work.began=now();slots.set(D.id,work)
 }
-function available(){return blind?['ID']:['ID',...Object.keys(D.ranking),...(D.local?[]:['mix'])]}
+function available(){return blind?['ID']:['ID',...Object.keys(methods).filter(k=>Object.hasOwn(D.ranking,k)||k==='mix'&&!D.local)]}
 function restoreTools(){
  if(!available().includes(method))method='ID'
  options(el('method'),available().map(k=>[k,methods[k]]),method)

@@ -1,5 +1,5 @@
 'use strict'
-const models={LL:'线长',HF:'高频幅度',E:'脑电模型',EA:'脑电 + 解剖',A:'仅解剖',Random:'均匀随机',Gate2:'门控 · 双专家',Gate3:'门控 · 三专家',Off3:'屏蔽解剖',Equal2:'等权 · 双专家',Equal3:'等权 · 三专家',Const2:'固定 · 双专家',Const3:'固定 · 三专家'}
+const models={LL:'线长',Offset:'解剖全重排',Limited:'只换第九道',HF:'高频幅度',E:'脑电模型',EA:'脑电 + 解剖',A:'仅解剖',Random:'均匀随机',Gate2:'门控 · 双专家',Gate3:'门控 · 三专家',Off3:'屏蔽解剖',Equal2:'等权 · 双专家',Equal3:'等权 · 三专家',Const2:'固定 · 双专家',Const3:'固定 · 三专家'}
 for(let i of [1,2,3]){
  models['TreeE360'+i]='树模型 E · '+i
  models['TreeEA360'+i]='树模型 EA · '+i
@@ -38,6 +38,10 @@ function range(a,b,m){
   let r
   if(x==='EA'&&y==='E'){
    let t=research.refit.find(o=>o.domain===domain&&o.metric===m)
+   if(t)r=[t.low,t.high,t.finite]
+  }
+  if(y==='LL'&&(x==='Offset'||x==='Limited')){
+   let t=research.anchor_summary.find(o=>o.domain===domain&&o.method===x&&o.metric===m)
    if(t)r=[t.low,t.high,t.finite]
   }
   if(m==='recall'){
@@ -80,9 +84,10 @@ function display(){
  let h=ci?(ci[0]<=0&&ci[1]>=0?'区间包含零，变化方向仍不确定。':'该区间未跨零，结论只适用于本次重抽样设定。')+'有效重拟合 '+ci[2].toLocaleString('en-US')+' / 5,000 次。':'该比较未单独重拟合，不能从两项均值推断差异是否稳定。'
  el('explanation').textContent=h
  const g=[a,b].some(k=>/^(Gate|Off|Equal|Const)/.test(k))
- el('pfigure').href='../atlas/?fig='+(g?'M7':t!=='primary'?'M6':domain==='S'&&r.budget==='9'?'M2':'M5')
- el('pfigure').textContent=g?'查看混合专家对照图 ↗':t!=='primary'?'查看参照定义对照图 ↗':domain==='S'&&r.budget==='9'?'查看九道逐人分布 ↗':'查看复阅容量比较图 ↗'
- el('ranknote').textContent=(rank||m==='ap'?'按完整排序计算。':'')+'蓝色方块为比较方法，橙色菱形为对照方法。'+(g?'门控结果为事后探索。':'')
+ const limited=[a,b].some(k=>['Offset','Limited'].includes(k))
+ el('pfigure').href='../atlas/?fig='+(limited?'MS4':g?'M7':t!=='primary'?'M6':domain==='S'&&r.budget==='9'?'M2':'M5')
+ el('pfigure').textContent=limited?'查看每次发作的标注得失 ↗':g?'查看混合专家对照图 ↗':t!=='primary'?'查看参照定义对照图 ↗':domain==='S'&&r.budget==='9'?'查看九道逐人分布 ↗':'查看复阅容量比较图 ↗'
+ el('ranknote').textContent=(rank||m==='ap'?'按完整排序计算。':'')+'蓝色方块为比较方法，橙色菱形为对照方法。'+(g?'门控结果为事后探索。':'')+(limited?'两种解剖校正均为事后探索。只换第九道时，其余触点保持相对顺序。':'')
 }
 function swap(e){
  let o=e.target.id==='m1'?'m0':'m1'
