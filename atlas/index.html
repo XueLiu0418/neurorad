@@ -5,12 +5,33 @@
 <article><header><div class="row">
 <span id="section"></span><span class="right"></span><div class="switch"><button id="zh" aria-pressed="true">中文</button><button id="en" aria-pressed="false">English</button></div>
 </div><div class="row title"><h2 id="name"></h2></div>
-<div class="row tools"><div class="switch"><button id="prev" title="上一幅（←）" aria-label="上一幅">←</button><button id="next" title="下一幅（→）" aria-label="下一幅">→</button></div><span class="mono" id="page"></span><button id="browse">选择图版</button><span class="right"></span>
+<div class="row tools"><div class="switch"><button id="prev" title="上一幅（←）" aria-label="上一幅">←</button><button id="next" title="下一幅（→）" aria-label="下一幅">→</button></div><span class="mono" id="page"></span><button id="compareFigures" aria-pressed="false">并排对照</button><button id="browse">选择图版</button><span class="right"></span>
 <div class="switch"><button id="less" aria-label="缩小">−</button><button id="zoom" title="适合宽度">100%</button><button id="more" aria-label="放大">+</button></div>
 <a id="png" class="btn" download>PNG</a><a id="pdf" class="btn primary" target="_blank" rel="noopener">PDF ↗</a></div></header>
+<div id="comparisons" hidden>
+<div class="row choices">
+  <strong id="examples">对照选读</strong>
+  <button id="example1" data-left="Fig2" data-right="Fig3">五人与 U05</button>
+  <button id="example2" data-left="FigS5" data-right="FigS6">四序列与增量</button>
+  <button id="example3" data-left="H2" data-right="H4">治疗区与分母</button>
+  <button id="example4" data-left="M7" data-right="MS4">门控与线长</button>
+  <button class="right" id="exchange">交换左右</button>
+</div>
+<div class="pair-top">
+ <div><label for="leftPlate" id="lpLabel">左图</label><select id="leftPlate"></select></div>
+ <div><label for="rightPlate" id="rpLabel">右图</label><select id="rightPlate"></select></div>
+</div>
+</div>
+<div class="illustrations">
 <figure><div class="viewport" id="wrap"><img id="plate" alt=""></div>
-<figcaption><h3 id="legendtitle">图注</h3><p id="legend"></p></figcaption></figure>
-<div id="foots"><div><p id="dims"></p><p id="credit"></p></div><div class="row"><a id="detail" href="../evidence/">统计方法</a><a id="sources" href="../sources/">数据来源</a></div></div>
+<figcaption><h3 id="legendtitle">图注</h3><p id="legend"></p></figcaption>
+<div id="foots" class="attribution"><div><p id="dims"></p><p id="credit"></p></div><div class="row"><a id="detail" href="../evidence/">统计方法</a><a id="sources" href="../sources/">数据来源</a></div></div>
+<div class="row pair-files" id="firstFiles" hidden><button id="solo">单独查看</button><a id="png1" class="btn" download>PNG</a><a id="pdf1" class="btn" target="_blank" rel="noopener">PDF ↗</a></div></figure>
+<figure id="pairedFigure" hidden><div class="viewport" id="wrap2"><img id="plate2" alt=""></div>
+<figcaption><h3 id="name2"></h3><p id="legend2"></p></figcaption>
+<div class="attribution"><div><p id="dims2"></p><p id="credit2"></p></div><div class="row"><a id="detail2" href="../evidence/">统计方法</a><a id="sources2" href="../sources/">数据来源</a></div></div>
+<div class="row pair-files"><button id="solo2">单独查看</button><a id="png2" class="btn" download>PNG</a><a id="pdf2" class="btn" target="_blank" rel="noopener">PDF ↗</a></div>
+</figure></div>
 </article>
 </main>
 <footer class="foot"><span>NeuroRad　仅供科研与教学，请勿用于个体诊疗。</span><a href="../#tools">返回工作台</a></footer></body></html>
