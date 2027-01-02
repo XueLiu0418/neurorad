@@ -2,7 +2,7 @@
 <header class="lead"><span>颅内脑电复阅　/　多中心回顾性研究</span>
 <h2>只看九道，能看到多少起始触点？</h2>
 <p>把同一段发作交给不同方法排序，用相同数量的波形对照专家标注。改变复阅道数或切换参照，查看结果何时改变。</p>
-<nav><a href="#compare">比较排序</a><a href="#design">跨院验证</a><a href="#moe">混合专家</a><a href="#offset">限制换道</a><a href="#other">影像研究</a><a href="#downloads">汇总数据</a></nav></header>
+<nav><a href="#compare">比较排序</a><a href="#design">跨院验证</a><a href="#moe">混合专家</a><a href="#offset">限制换道</a><a href="#weights">切换分母</a><a href="#other">影像研究</a><a href="#downloads">汇总数据</a></nav></header>
 <section id="compare"><div class="row"><h3>配对比较</h3><button id="reset" class="right">恢复主分析</button><button id="export">导出当前结果</button></div>
 <div class="tabs" role="group" aria-label="选择队列"><button data-d="S" aria-pressed="true">美国 · 自发发作<small>22 人 / 43 次</small></button><button data-d="I" aria-pressed="false">美国 · 诱发发作<small>28 人 / 33 次</small></button><button data-d="U" aria-pressed="false">乌得勒支 · 跨队列<small>5 人 / 7 次</small></button></div>
 <div class="controls">
@@ -34,9 +34,39 @@
 <figcaption><strong>43 次自发发作里的取舍</strong><p>线长排序覆盖 57.00% 的起始标注。允许解剖校正重排全部触点后为 16.51%。保留前八道、从原第 9 至 12 名里选择末道后为 56.30%，与线长相差 −0.70 个百分点，重拟合区间 −2.73 至 +0.57。</p>
 <p>全重排后新增 10 个标注，丢失 79 个。只换末道改变了 25 份清单，新增、丢失各 2 个。每次发作分别计数，同一触点可能重复出现。患者等权时，新增和丢失对均值的影响可以不同。</p><a href="../atlas/?fig=MS4">MS4　逐次查看得失 ↗</a></figcaption></figure>
 <details><summary>如何复算两种事后校正</summary><p>先用线长对触点排序，将秩缩放至 −1 和 1 之间。用参考类别分数减去线长秩分，在另一医院的自发发作中对差值拟合四个解剖指标和截距。权重与惩罚沿用主模型。在测试时保留线长系数为 1，加上拟合的校正量。两种方法只在可更换的位置上不同。设计这项分析时已经知道线长基线的表现。</p><p>在上方配对比较选“主要参照”所对应的起始标注和 9 道，将“解剖全重排”或“只换第九道”与“线长”对照。全序指标把未选中的触点按线长原顺序排在第九道之后。限制换道没有显示稳定获益，不能据此省略其余波形。</p><a href="../lab/">用同一段 MRI 和脑电逐道核对 ↗</a></details></section>
+<section id="weights" aria-labelledby="wt-title">
+<div class="row"><h3 id="wt-title">同一组九道清单，换个分母会怎样？</h3><button type="button" class="right" id="wt-export">导出 26 组汇总 CSV</button></div>
+<p class="wt-intro">先选一组比较，再点下方的患者、记录或目标。两种方法选出的触点保持不变，只改变每条记录在平均数中的权重。</p>
+<div class="wt-browse">
+<label for="wt-case">选择对照<select id="wt-case"><optgroup label="术前结构 MRI 与信号参照"><option value="decile">乌得勒支 · 线长变化前 10%</option><option value="rise" selected>乌得勒支 · 前 10% 且高于基线</option><option value="onset">乌得勒支 · 逐次发作的起始标注</option><option value="zone">乌得勒支 · 固定发作起始区</option><option value="geom">宾大 · 不使用其他发作</option><option value="history">宾大 · 使用其他发作</option></optgroup><optgroup label="同一批四序列检查"><option value="t2">宾大 · 增加T2</option><option value="flair">宾大 · 增加FLAIR</option><option value="t7">宾大 · 增加7 T T1</option><option value="sequences">宾大 · 增加全部三项</option></optgroup><optgroup label="静息态功能 MRI"><option value="rest">治疗区触点 · 脑电与融合</option></optgroup><optgroup label="记录发作后加入解剖分区"><option value="augment">美国自发发作 · 脑电与脑电加解剖</option><option value="induced">美国诱发发作 · 脑电与脑电加解剖</option><option value="augment-u">乌得勒支 · 脑电与脑电加解剖</option></optgroup><optgroup label="混合专家"><option value="expert">美国自发发作 · 加解剖专家</option><option value="expert-i">美国诱发发作 · 加解剖专家</option><option value="expert-u">乌得勒支 · 加解剖专家</option><option value="mute">美国自发发作 · 屏蔽解剖专家</option><option value="mute-i">美国诱发发作 · 屏蔽解剖专家</option><option value="mute-u">乌得勒支 · 屏蔽解剖专家</option></optgroup><optgroup label="以线长排序为对照"><option value="offset">美国自发发作 · 全部重排</option><option value="offset-i">美国诱发发作 · 全部重排</option><option value="offset-u">乌得勒支 · 全部重排</option><option value="limited">美国自发发作 · 只换第九道</option><option value="limited-i">美国诱发发作 · 只换第九道</option><option value="limited-u">乌得勒支 · 只换第九道</option></optgroup></select></label>
+<div class="wt-paging"><button id="wt-prev" aria-label="上一组对照" type="button">←</button><span id="wt-page"></span><button id="wt-next" aria-label="下一组对照" type="button">→</button></div>
+</div>
+<div class="wt-layout">
+<div class="wt-info">
+<p id="wt-counts"></p>
+<h4 id="wt-rule"></h4>
+<div class="wt-keys" role="group" aria-label="覆盖率差值，单位为百分点。选择一种加权方式查看计算过程">
+<button type="button" data-wunit="patient" aria-pressed="true"><span>每位患者</span><strong></strong></button>
+<button type="button" data-wunit="record" aria-pressed="false"><span>每次发作</span><strong></strong></button>
+<button type="button" data-wunit="mark" aria-pressed="false"><span>每个目标</span><strong></strong></button>
+</div>
+<small>各列为相应单位等权时的差值，单位为百分点。</small>
+<div role="status" aria-live="polite" aria-atomic="true"><p id="wt-equation"></p><p id="wt-formula"></p></div>
+<div class="wt-balance"><p id="wt-hits"></p><p id="wt-comment"></p></div>
+<div class="wt-short"><b>对照选读</b><button type="button" data-wpick="rise">高于基线</button><button type="button" data-wpick="t2">加 T2</button><button type="button" data-wpick="induced">诱发发作</button><button type="button" data-wpick="expert">增加专家</button></div>
+</div>
+<figure><a id="wt-show" href="../atlas/?fig=FigS1"><img id="wt-img" src="../atlas/zh/FigS1.png" loading="lazy" alt="补图 S1，病例、坐标和三种权重"></a><figcaption><span id="wt-caption"></span>　<a id="wt-open" href="../atlas/?fig=FigS1">打开原图 ↗</a></figcaption></figure>
+</div>
+<details><summary>哪些差值会改变方向？这些比较有什么局限？</summary>
+<p>从患者等权改为合并全部目标，26 组固定清单对照中有 3 组差值从正转负或从负转正。它们分别是乌得勒支的高于基线子集、宾大四序列患者加 T2、美国诱发发作加入解剖信息。后两者的患者平均差值分别只有 +0.36 和 −0.02 个百分点。接近零的差值很容易换方向。这三组不代表三次独立验证。</p>
+<p>目标等权时，同一触点在不同发作中可重复出现。固定起始区和治疗范围每位患者只评价一次。发作和患者的等权结果在每人只有一条记录时相同。所有分母均限定于相应研究中可评价的目标。治疗范围、线长变化与专家标注回答不同问题。</p>
+<p>这是事后描述。没有重新训练模型，没有新增受试者。显示的数字分别四舍五入，差值用未舍入值计算。右侧原图展示对应研究或原始比较，部分图只展示患者等权。CSV 列名中的 pct 指百分率，pp 指百分点。各组可重复使用同一批记录，请勿合并为样本量。</p>
+</details>
+</section>
+
 <section id="other"><h3>其他影像问题</h3><div class="twocol"><div><h4>结构 MRI 能否提前选出要看的波形？</h4><p>宾大 15 人、138 次发作，四序列齐全者 7 人、41 次发作。几何、组织与 T1 特征用于预测留出发作中哪些触点的线长变化较大。该任务不查看被留出的波形，和上方利用当前发作重新排序的问题不同。</p><a href="../atlas/?fig=Fig5">查看等道数比较 ↗</a></div>
 <div><h4>静息态功能 MRI 与治疗区重合吗？</h4><p>35 人有配对分数，只有 12 人有治疗区标注。使用可评分触点时，融合相对脑电平均增加 7.92 个百分点，去除一名患者后为 −0.45 个百分点。该终点反映既往治疗选择，不能代替发作起始或术后疗效。</p><a href="../atlas/?fig=H2">查看逐人剔除 ↗</a></div></div></section>
-<section id="downloads"><h3>匿名汇总数据</h3><p>下载的 CSV 仅包含汇总数。比例均以 0–1 记录，差值乘 100 后为百分点。S、I、U 依次为美国自发、美国诱发和乌得勒支。排序汇总表中 combined 表示该组全体患者，U 只有一个中心，只列一次。请勿把医院行与全体行相加。原始数据请按各项目许可向源站取得。</p>
+<section id="downloads"><h3>匿名汇总数据</h3><p>下方 CSV 仅包含汇总数。比例均以 0–1 记录，差值乘 100 后为百分点。S、I、U 依次为美国自发、美国诱发和乌得勒支。排序汇总表中 combined 表示该组全体患者，U 只有一个中心，只列一次。请勿把医院行与全体行相加。原始数据请按各项目许可向源站取得。</p>
 <div class="links"><a href="summary.csv" download>全部排序结果</a><a href="refit.csv" download>主模型重拟合</a><a href="signal_contrasts.csv" download>信号基准差值</a><a href="source_summary.csv" download>训练来源与人数</a><a href="component_order.csv" download>分量替换顺序</a><a href="vote_summary.csv" download>存档专家对照</a><a href="moe_differences.csv" download>混合专家差异</a><a href="moe_summary.csv" download>混合专家分组</a><a href="anchor_summary.csv" download>线长校正重拟合</a><a href="moe_budgets.csv" download>混合专家清单长度</a></div>
 <div class="row"><a href="../sources/">数据出处与许可</a><a href="../atlas/?fig=Route1">研究路线图</a><a href="#top" class="right">返回顶部 ↑</a></div></section></main>
 <footer class="foot"><span>NeuroRad　仅供科研与教学，请勿用于个体诊疗。</span><a href="../#tools">返回工作台</a></footer></body></html>
